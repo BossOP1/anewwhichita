@@ -23,9 +23,9 @@ $svc = [
     'eyebrow'     => 'New at ANew · TMS therapy in Wichita, KS',
     'title'       => 'When depression hasn’t lifted, there may be <em class="italic text-clay">another path forward.</em>',
     'intro'       => 'Transcranial Magnetic Stimulation (TMS) is a non-invasive, FDA-cleared treatment that uses gentle magnetic pulses to wake up areas of the brain involved in mood. No medication, no anesthesia — and it’s now offered right here in our Wichita office.',
-    'image'       => '/assets/images/tms/magstim-tms-treatment.jpg',
-    'image_alt'   => 'A smiling woman relaxing in a Magstim TMS chair during treatment, with the coil and head tracker in place',
-    'image_pos'   => '40% 40%',
+    'image'       => '/assets/images/tms/magstim-horizon-3-patient.jpg',
+    'image_alt'   => 'A young woman smiling during treatment on the Magstim Horizon 3.0, with the StimGuide head tracker in place and her provider beside her',
+    'image_pos'   => '62% 45%',
     'blocks'      => [
         [
             'type' => 'text', 'id' => 'what', 'nav' => 'What TMS is',
@@ -36,9 +36,9 @@ $svc = [
                 'Over a series of sessions, that stimulation helps those brain networks become more active again. You’re awake the whole time, you can talk, read or watch something, and you can drive yourself home and get on with your day afterward.',
             ],
             'points' => ['Non-invasive — nothing enters the body', 'No medication or anesthesia', 'Awake and comfortable throughout', 'Back to your day right after'],
-            'image' => '/assets/images/tms/magstim-horizon-inspire.jpg',
-            'image_alt' => 'A smiling man seated in a Magstim TMS chair with the treatment coil above his head',
-            'image_pos' => '55% 40%',
+            'image' => '/assets/images/tms/magstim-horizon-3-stimguide-pro.jpg',
+            'image_alt' => 'The Magstim Horizon 3.0 TMS system with StimGuide Pro navigation camera, treatment chair and coil',
+            'image_pos' => '55% 50%',
         ],
         [
             'type' => 'facts', 'id' => 'glance', 'label' => 'TMS at a glance',
@@ -59,18 +59,8 @@ $svc = [
                 'Precision matters in TMS. Our system uses StimGuide neuronavigation: a camera tracks the position of your head and the coil in 3D, so the coil can be placed on the same target area at every session, guided by your own measurements rather than by eye alone. Your provider will recommend the approach that fits you, and our team plans and monitors your treatment at every visit.',
             ],
             'points' => ['FDA-cleared for major depressive disorder', 'Studied for more than two decades', 'Standard and shorter theta burst options', 'Magstim TMS, delivered by trained ANew staff'],
-            'image' => '/assets/images/tms/magstim-horizon-3-stimguide-pro.jpg',
-            'image_alt' => 'The Magstim Horizon 3.0 TMS system with StimGuide Pro neuronavigation camera, treatment chair and coil',
-        ],
-        [
-            'type' => 'facts', 'id' => 'stats', 'label' => 'TMS by the numbers',
-            'items' => [
-                ['2008', 'FDA-cleared to treat major depression'],
-                ['58%', 'of patients responded to TMS in a 307-patient study*'],
-                ['37%', 'reached remission in that same study*'],
-                ['15,000+', 'research papers published on TMS'],
-            ],
-            'note' => '*Carpenter et al., 2012, Depression and Anxiety: a multisite study of 307 patients with depression treated at 42 U.S. TMS practices. Individual results vary. The American Psychiatric Association has recommended TMS since 2010.',
+            'image' => '/assets/images/tms/magstim-horizon-3-clinic-room.jpg',
+            'image_alt' => 'A Magstim Horizon 3.0 TMS system with StimGuide Pro camera, treatment chair and coil set up in a bright clinic room',
         ],
         [
             'type' => 'list', 'id' => 'conditions', 'nav' => 'What it treats',
@@ -78,9 +68,8 @@ $svc = [
             'title' => 'Where TMS <em class="italic text-clay">can help.</em>',
             'intro' => 'At ANew, we’re starting with TMS for depression. We’ll talk through whether TMS fits your situation at your consultation.',
             'items' => [
-                ['Major depression in adults', 'The most common reason people choose TMS — especially when antidepressants haven’t helped enough or side effects made them hard to take.', 'depression'],
+                ['Major depression in adults and adolescents', 'The most common reason people choose TMS — especially when antidepressants haven’t helped enough or side effects made them hard to take. For teens and young adults ages 15 to 21, Magstim TMS is FDA-cleared as an add-on to their other depression treatment.', 'depression'],
                 // ANew is starting with depression only. To offer more later, add rows here, e.g.:
-                // ['Depression in teens and young adults', 'Some TMS systems are FDA-cleared as an add-on treatment for depression in teens 15 and older.', 'child'],
                 // ['Obsessive-compulsive disorder (OCD)', 'TMS is also FDA-cleared for adults with OCD. Ask us whether it’s an option for you.', 'ocd'],
                 ['Not sure where you fit?', 'That’s okay. Many people come to us knowing they’re struggling, not which treatment they need. We’ll help you find your next step.'],
             ],
@@ -153,8 +142,7 @@ $svc = [
             'eyebrow' => 'Your TMS team',
             'title' => 'The people <em class="italic text-clay">behind your treatment.</em>',
             'intro' => 'Our psychiatric nurse practitioners oversee TMS at ANew, alongside our trained TMS technician.',
-            // TODO: add Hannah (TMS technician) once her photo and bio are in $team.
-            'slugs' => ['ashley-ludlum', 'irene-keny'],
+            'slugs' => ['ashley-ludlum', 'irene-keny', 'hannah-dusenbery'],
         ],
         [
             'type' => 'videos', 'id' => 'videos', 'topic' => 'tms',

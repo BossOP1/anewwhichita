@@ -16,7 +16,7 @@ include __DIR__ . '/includes/header.php';
                     <source src="<?= e($hero_video) ?>" type="video/mp4">
                 </video>
             <?php else: ?>
-                <img src="<?= e($hero_image) ?>" alt="Golden wheat swaying in the breeze" class="hero-drift absolute inset-0 -z-10 h-full w-full object-cover object-center" fetchpriority="high">
+                <img src="<?= e($hero_image) ?>" alt="A golden wheat field under a wide blue sky with white clouds" class="hero-drift absolute inset-0 -z-10 h-full w-full object-cover object-center" fetchpriority="high">
             <?php endif; ?>
             <div class="hero-glow absolute -inset-[10%] -z-10" aria-hidden="true"></div>
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#16201A]/85 via-[#16201A]/30 to-[#16201A]/5"></div>

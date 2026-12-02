@@ -70,9 +70,9 @@ $site = [
 /* Optional: drop in an mp4/webm of the Flint Hills (moving grass, clouds, sunset)
    and the hero switches from photo to looping video automatically. */
 // Pexels "Walking in the Field" by Marian Croitoru (free Pexels License), trimmed to 20s at 720p.
-$hero_video        = '/assets/video/hero-wheat-sky-1080.mp4';     // 1920x1080, wide screens
-$hero_video_mobile = '/assets/video/hero-wheat-sky-portrait.mp4'; // 720x1280 portrait crop, phones
-$hero_image = '/assets/images/scenery/hero-wheat-sky.jpg'; // first frame of the video: poster + fallback
+$hero_video        = '/assets/video/hero-field-sky-1080.mp4';     // 1920x1080, wide screens
+$hero_video_mobile = '/assets/video/hero-field-sky-portrait.mp4'; // 720x1280 portrait crop, phones
+$hero_image = '/assets/images/scenery/hero-field-sky.jpg'; // first frame of the video: poster + fallback
 
 $services = [
     'therapy' => [
@@ -329,6 +329,14 @@ $team = [
         'photo' => 'denise-maier.jpg', 'pos' => '50% 20%',
         'focus' => [], 'conditions' => [],
         'bio' => 'Denise has experience and knowledge in customer service, billing, and medical insurance, and strives to make every encounter with clients memorable — with their best interest as a priority.',
+    ],
+    'hannah-dusenbery' => [
+        'name' => 'Hannah Dusenbery', 'creds' => '', 'lane' => 'office',
+        'role' => 'TMS Technician', 'format' => '',
+        'photo' => 'hannah-dusenbery.jpg', 'pos' => '50% 28%',
+        'focus' => ['TMS therapy', 'Billing & insurance'], 'conditions' => [],
+        'bio' => "Hannah primarily serves as a TMS Technician at ANew and also supports the team through billing and customer experience. She brings six years of experience in insurance and customer service, along with previous clinical TMS experience.\n\n"
+            . "Hannah is passionate about helping every client feel informed, supported, and cared for throughout their experience. Whether she’s answering insurance questions or guiding clients through the TMS process, she strives to make each step feel a little less overwhelming. Her goal is for every client to leave an interaction knowing they have someone in their corner and a team committed to supporting them.",
     ],
     'laurie-pelham' => [
         'name' => 'Laurie Pelham', 'creds' => '', 'lane' => 'office',
