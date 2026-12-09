@@ -160,6 +160,20 @@ a.tag:hover { background: var(--cream-200); color: var(--ink); }
 .legal-prose strong { color: var(--ink); font-weight: 600; }
 .legal-prose .note { margin-top: 1rem; border-radius: 1.25rem; background: var(--cream-100); padding: 1rem 1.25rem; }
 
+/* Blog posts */
+.blog-prose { max-width: 46rem; color: var(--ink-soft); font-size: 18px; line-height: 1.8; }
+.blog-prose > * + * { margin-top: 1.25rem; }
+.blog-prose h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.2; color: var(--ink); margin-top: 3rem; }
+.blog-prose h3 { font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-top: 2rem; }
+.blog-prose ul, .blog-prose ol { padding-left: 1.25rem; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li + li { margin-top: .5rem; }
+.blog-prose a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.blog-prose strong { color: var(--ink); font-weight: 600; }
+.blog-prose blockquote { margin-top: 2rem; margin-bottom: 2rem; border-left: 3px solid var(--leaf); padding: .25rem 0 .25rem 1.5rem; font-family: Fraunces, Georgia, serif; font-size: 1.35rem; line-height: 1.5; color: var(--ink); }
+.blog-prose .note { border-radius: 1.25rem; background: var(--cream-100); padding: 1rem 1.25rem; font-size: 16px; }
+
 /* Forms */
 .form-label { display: block; margin-bottom: .45rem; font-size: .875rem; font-weight: 600; color: var(--ink); }
 .form-input { width: 100%; border-radius: 1rem; border: 1px solid var(--cream-300); background: var(--cream-50); padding: .8rem 1rem; font-size: 1rem; color: var(--ink); transition: border-color .2s, box-shadow .2s; }

@@ -44,6 +44,7 @@ $pages = [
     'good-faith-estimate/index.php'         => 'good-faith-estimate/index.html',
     'nondiscrimination/index.php'           => 'nondiscrimination/index.html',
     'accessibility/index.php'               => 'accessibility/index.html',
+    'blog/index.php'                        => 'blog/index.html',
     'thank-you/index.php'                   => 'thank-you/index.html',
     '404.php'                               => '404.html',
 ];
@@ -51,6 +52,17 @@ $pages = [
 // Every condition page: conditions/{slug}/index.php → conditions/{slug}/index.html
 foreach (glob('conditions/*/index.php') as $conditionPage) {
     $pages[$conditionPage] = substr($conditionPage, 0, -3) . 'html';
+}
+
+// The referral page stays out of the build until it has a HIPAA-compliant form.
+require 'includes/config.php';
+if (empty($site['referral_page_live'])) {
+    unset($pages['professional-referral-form/index.php']);
+}
+
+// Every blog post: blog/{slug}/index.php → blog/{slug}/index.html
+foreach (glob('blog/*/index.php') as $blogPage) {
+    $pages[$blogPage] = substr($blogPage, 0, -3) . 'html';
 }
 
 // Folders copied wholesale into dist/: images (brand, team, office,
@@ -137,7 +149,7 @@ foreach ($pages as $srcFile => $outFile) {
 
     // Each page starts from a clean slate: includes/header.php falls back to
     // defaults only when these are unset, so leftovers would carry over.
-    unset($page_title, $page_description, $canonical_path, $current_page, $og_image, $svc, $slug, $doc, $noindex);
+    unset($page_title, $page_description, $canonical_path, $current_page, $og_image, $svc, $slug, $doc, $noindex, $post);
 
     $_SERVER['SCRIPT_NAME'] = '/' . $srcFile;
 

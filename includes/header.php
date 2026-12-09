@@ -158,6 +158,7 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
                 </li>
                 <li><a class="nav-link" href="/meet-our-team/"<?= ($current_page ?? '') === 'team' ? ' aria-current="page"' : '' ?>>Our Team</a></li>
                 <li><a class="nav-link" href="/insurance/"<?= ($current_page ?? '') === 'insurance' ? ' aria-current="page"' : '' ?>>Insurance</a></li>
+                <li class="hidden xl:block"><a class="nav-link" href="/blog/"<?= ($current_page ?? '') === 'blog' ? ' aria-current="page"' : '' ?>>Blog</a></li>
                 <li><a class="nav-link" href="/contact-us/"<?= ($current_page ?? '') === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
             </ul>
         </nav>
@@ -210,6 +211,7 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
             </details>
             <a class="mobile-link" href="/meet-our-team/" data-menu-close>Our team</a>
             <a class="mobile-link" href="/insurance/" data-menu-close>Insurance & payment</a>
+            <a class="mobile-link" href="/blog/" data-menu-close>Blog</a>
             <a class="mobile-link" href="/contact-us/" data-menu-close>Contact & directions</a>
         </nav>
         <div class="mt-6 text-sm">
