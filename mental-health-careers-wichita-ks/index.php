@@ -146,9 +146,7 @@ include __DIR__ . '/../includes/header.php';
                 <p class="mt-6 rounded-2xl bg-white p-4 text-sm leading-relaxed text-ink-soft"><strong class="text-ink">Looking for care, not a job?</strong> Please use <a href="<?= e($site['schedule_url']) ?>" target="_blank" rel="noopener" class="underline underline-offset-4">Schedule an Appointment</a> instead — this form is for job applicants only.</p>
             </div>
 
-            <form name="careers" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website" enctype="multipart/form-data" class="grid gap-5 rounded-3xl bg-white p-6 sm:grid-cols-2 sm:p-8 lg:col-span-8">
-                <input type="hidden" name="form-name" value="careers">
-                <p class="hidden"><label>Leave this empty: <input name="company_website"></label></p>
+            <form name="careers" accept-charset="UTF-8" action="https://app.formester.com/forms/3O3NybEyR/submissions" method="POST" enctype="multipart/form-data" class="grid gap-5 rounded-3xl bg-white p-6 sm:grid-cols-2 sm:p-8 lg:col-span-8">
 
                 <div>
                     <label for="c-first" class="form-label">First name <span class="text-clay">*</span></label>
