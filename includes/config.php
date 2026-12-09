@@ -57,6 +57,10 @@ $site = [
     'schedule_url' => 'https://anewwichita.clientsecure.me/contact-widget',
     // One client portal (SimplePractice). The old AdvancedMD medication portal is no longer used.
     'portal_client' => 'https://anewwichita.clientsecure.me',
+    // The online referral page is hidden until a HIPAA-compliant form (with a BAA) is ready. While false:
+    // the page isn't built or in the sitemap, links point providers to fax/email instead, and .htaccess
+    // sends /professional-referral-form/ to /contact-us/ (remove that rule when switching this on).
+    'referral_page_live' => false,
     'referral_url' => '/professional-referral-form/',
     // Where the professional referral form posts. Referrals include patient health info, so this must be
     // a HIPAA-compliant form endpoint covered by a BAA (e.g. Jotform HIPAA, Paperform, Formstack). While

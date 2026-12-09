@@ -43,6 +43,7 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental He
                         <li><a href="/about/">Our story</a></li>
                         <li><a href="/meet-our-team/">Meet our team</a></li>
                         <li><a href="/insurance/">Insurance &amp; payment</a></li>
+                        <li><a href="/blog/">Blog</a></li>
                         <li><a href="/contact-us/">Contact us</a></li>
                         <li><a href="/mental-health-careers-wichita-ks/">Careers</a></li>
                     </ul>
@@ -79,7 +80,7 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental He
                     </div>
                     <div>
                         <dt class="sr-only">Referrals</dt>
-                        <dd class="text-cream-200/80">Referring a patient? <a href="<?= e($site['referral_url']) ?>" class="font-semibold text-white underline underline-offset-4">Provider referral form</a></dd>
+                        <dd class="text-cream-200/80">Referring a patient? <?php if (!empty($site['referral_page_live'])): ?><a href="<?= e($site['referral_url']) ?>" class="font-semibold text-white underline underline-offset-4">Provider referral form</a><?php else: ?>Fax referrals to <span class="font-semibold text-white"><?= e($site['fax']) ?></span>.<?php endif; ?></dd>
                     </div>
                 </dl>
             </div>

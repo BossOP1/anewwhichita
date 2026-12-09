@@ -14,7 +14,9 @@ $routes = [
     ['New to ANew?', 'Send a quick inquiry and our team will reach out shortly to get you scheduled with the right provider.', [['Schedule an Appointment', $site['schedule_url'], true]]],
     ['Prefer to talk?', 'Call our front desk. We’re happy to answer questions, check your insurance, or help you find a starting point.', [['Call ' . $site['phone'], $site['phone_href'], false]]],
     ['Already a client?', 'Message your provider, manage appointments and complete paperwork in your client portal.', [['Client Portal', $site['portal_client'], true]]],
-    ['Referring a patient?', 'Submit our professional referral form, or fax referrals to ' . $site['fax'] . '.', [['Provider referral form', $site['referral_url'], false]]],
+    $site['referral_page_live']
+        ? ['Referring a patient?', 'Submit our professional referral form, or fax referrals to ' . $site['fax'] . '.', [['Provider referral form', $site['referral_url'], false]]]
+        : ['Referring a patient?', 'Fax referrals to ' . $site['fax'] . ', or call us with any questions.', [['Call ' . $site['phone'], $site['phone_href'], false]]],
     ['Insurance or billing?', 'See which plans we accept, or call and our billing team will help.', [['Insurance & payment', '/insurance/', false]]],
     ['Want to join our team?', 'Therapists, interns and medication providers welcome.', [['Careers at ANew', '/mental-health-careers-wichita-ks/', false]]],
 ];

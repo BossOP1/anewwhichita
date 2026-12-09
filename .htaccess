@@ -32,6 +32,10 @@ RewriteRule ^staff/christina-wankum/?$                                 /meet-our
 RewriteRule ^staff/counselor-intern-wichita-ks-katrina-amrine/?$       /meet-our-team/#katrina-amrine    [R=301,L,NE]
 RewriteRule ^staff/([a-z0-9-]+)/?$                                     /meet-our-team/#$1                [R=301,L,NE]
 
+# Referral page is hidden until it has a HIPAA-compliant form (temporary 302).
+# Delete this rule when 'referral_page_live' is switched on in includes/config.php.
+RewriteRule ^professional-referral-form/?$  /contact-us/  [R=302,L]
+
 # Other old pages
 RewriteRule ^client-portal/?$          https://anewwichita.clientsecure.me [R=301,L]
 RewriteRule ^schedule-appointment/?$   /contact-us/                        [R=301,L]
