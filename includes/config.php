@@ -507,14 +507,24 @@ $google_reviews = [
 
 /* Only add genuine, permission-cleared reviews, copied word for word from Google. */
 $reviews = [
-    // ['quote' => '…', 'author' => 'First name or initials', 'rating' => 5, 'when' => 'March 2026'],
-
-    // PLACEHOLDERS for layout review only — 'sample' => true shows a visible "Sample review" tag
-    // instead of Google attribution. Replace with real Google reviews before launch.
-    ['quote' => 'The front desk made me feel welcome from the first phone call, and my therapist really took the time to listen.', 'author' => 'Sample reviewer', 'rating' => 5, 'sample' => true],
-    ['quote' => 'Having my therapist and medication provider work together under one roof made everything so much easier.', 'author' => 'Sample reviewer', 'rating' => 5, 'sample' => true],
-    ['quote' => 'Our son looks forward to his play therapy sessions. We’ve seen real progress at home and at school.', 'author' => 'Sample reviewer', 'rating' => 5, 'sample' => true],
-    ['quote' => 'Warm, calm office and a team that genuinely cares. It never felt like a clinic.', 'author' => 'Sample reviewer', 'rating' => 5, 'sample' => true],
+    // ['quote' => '…', 'author' => 'First name + last initial', 'rating' => 5],
+    // 5-star reviews from ANew's Google Business Profile (no dates shown).
+    ['quote' => "I see Ashley Ludlum for my meds management and I see Chuck Edwards for therapy. They both have really helped me tremendously in my mental health journey. I am so satisfied with how they care and engage with me. I see Chuck on a weekly basis and he has been a phenomenal influence in helping me see things better and reaching a more healed version of myself that I didn't think was possible. I see it now.", 'author' => 'Chanel C.', 'rating' => 5],
+    ['quote' => "They have been so kind, understanding, and warm. The therapist I see has helped me with my anxiety and several misconceptions I've had about myself. I'm much happier after having gone here, even after only a few months!", 'author' => 'Ary S.', 'rating' => 5],
+    ['quote' => "Ashley is very personable and makes me feel very safe during my appointments. It took a lot for me to take this step due to my anxiety and she helped me take that step to get the help I need. I’ve gone to other med providers and never felt as confident as I do here. I would definitely recommend!", 'author' => 'Kayla S.', 'rating' => 5],
+    ['quote' => "I'm a new patient here but the experience has been great so far! They've been able to schedule me quickly and their therapists have been empathetic and kind.", 'author' => 'Whitney K.', 'rating' => 5],
+    ['quote' => "The entire staff is great. Even the atmosphere and location (trees/woods surround the office so you look out the window and see a beautiful scenery). They make you feel at ease as soon as you walk in. Marissa is amazing, we love her!", 'author' => 'Nadine W.', 'rating' => 5],
+    ['quote' => "Enjoy the staff! Very calming environment! Always has a cute puzzle in the lobby to do if you’re bored waiting. Ashley pays attention to your needs and understands your worries!", 'author' => 'Veronica F.', 'rating' => 5],
+    ['quote' => "Anew is hands down the most welcoming Mental Health practices I have ever been to. The modern office is as much inviting as it is calming. I've had nothing but great experiences here and highly recommend it when exploring mental health services. They’re versatile and truly care about their clients.", 'author' => 'Thomas H.', 'rating' => 5],
+    ['quote' => "Ashley and the staff are amazing, they’ve helped me to act on my ADHD and fulfil my quality of work! Thank you to Ashley and the team!", 'author' => 'Nico D.', 'rating' => 5],
+    ['quote' => "The office is really nice and inviting. The people are warm and friendly. Wonderful experiences so far!! Highly recommend!!", 'author' => 'Sarah R.', 'rating' => 5],
+    ['quote' => "Anew’s staff is friendly! My therapist was awesome! I would recommend this place to everyone.", 'author' => 'Ashley D.', 'rating' => 5],
+    ['quote' => "I have really benefited from my regular counseling services at Anew. I would definitely recommend it to anyone who is considering counseling.", 'author' => 'Jennifer M.', 'rating' => 5],
+    ['quote' => "We use them for medical management and have had great service. They are prompt in answering and responding to requests for medication refills. Great communication.", 'author' => 'Chrissy F.', 'rating' => 5],
+    ['quote' => "Anew is an absolute wonderful place. Everyone is very welcoming and friendly and you feel super comfortable as soon as you walk into the door. They really take their time to listen to you and figure out what medications work best for you.", 'author' => 'Amanda Y.', 'rating' => 5],
+    ['quote' => "I highly recommend Anew Therapy! Everyone here is so compassionate and kind. They work well with both my son and myself. Morgan is precious, and I love talking to Grace when I call in to schedule", 'author' => 'Amanda G.', 'rating' => 5],
+    ['quote' => "Anew has a genuine and talented team of providers who work to understand you where you are and provide a wide option of modalities to meet your need.", 'author' => 'Rodney M.', 'rating' => 5],
+    ['quote' => "Awesome experience overall, very easy to get a referral and get my ADHD testing done! Everyone in the office is super nice and helpful!", 'author' => 'Anna Q.', 'rating' => 5],
 ];
 
 /* YouTube IDs for future provider intros / TMS FAQs. Section hides while empty. */
