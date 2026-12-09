@@ -5,7 +5,7 @@ require __DIR__ . '/config.php';
 require __DIR__ . '/blog-posts.php';
 
 $post             = $blog_posts[$slug];
-$page_title       = $post['title'] . ' | ANew Mental Health Blog | Wichita, KS';
+$page_title       = $post['title'] . ' | ANew Wichita Blog | Wichita, KS';
 $page_description = $post['excerpt'];
 $canonical_path   = '/blog/' . $slug . '/';
 $current_page     = 'resources';

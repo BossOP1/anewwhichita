@@ -21,6 +21,18 @@
         <p class="mt-6 text-sm text-ink-mute">Effective <?= e($legal['effective']) ?></p>
     </section>
 
+    <?php render_tldr_box(
+        $doc['title'] . ' — Key Summary',
+        $doc['summary'] . ' Questions about this policy or your rights at ANew Wichita (Wichita, KS) can be directed to ' . $legal['privacy_officer'] . ' at ' . $site['phone'] . ' or ' . $legal['contact_email'] . '.',
+        [
+            ['Effective Date', $legal['effective']],
+            ['Privacy Contact', $legal['privacy_officer']],
+            ['Phone', $site['phone']],
+            ['Email', $legal['contact_email']],
+        ],
+        'TL;DR · Policy Summary'
+    ); ?>
+
     <div class="mx-auto max-w-site px-5 pb-16 sm:px-8 lg:pb-24">
         <div class="grid gap-10 border-t border-cream-200 pt-10 lg:grid-cols-12 lg:gap-16">
 
@@ -61,4 +73,29 @@
         </nav>
     </div>
 
+    <?php
+    $legal_faqs = [
+        ['Who can I contact with questions about ' . $doc['title'] . '?', 'Contact ' . $legal['privacy_officer'] . ' at ANew Wichita by calling ' . $site['phone'] . ' or emailing ' . $legal['contact_email'] . ', or visit our East Wichita office at ' . $site['street'] . '.'],
+        ['How do I securely share health information with ANew?', 'Always use our HIPAA-secure SimplePractice client portal or call our office rather than sending sensitive protected health information over unencrypted email or standard contact forms.'],
+        ['How do I request a Good Faith Estimate or schedule care?', 'Every self-pay or uninsured patient has the right to a Good Faith Estimate under the No Surprises Act. Schedule online via SimplePractice, call ' . $site['phone'] . ', or submit a callback request below.'],
+    ];
+    render_faq_section($doc['title'] . ' FAQs', $doc['title'], $legal_faqs, $site, 'faq', 'bg-white');
+    ?>
+
+    <?php include __DIR__ . '/visit-cta.php'; ?>
+
 </main>
+
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'WebPage',
+        'name'        => $doc['title'] . ' | ANew Wichita',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $doc['summary'],
+        'isPartOf'    => ['@id' => $site['url'] . '/#website'],
+    ],
+    faq_schema_node($legal_faqs),
+    breadcrumb_schema_node([['Home', '/'], [$doc['title'], $canonical_path]], $site['url']),
+]);
+?>

@@ -66,8 +66,26 @@ $replace = ['%fax%' => e($site['fax']), '%email%' => '<a class="font-semibold te
             <a href="#help" class="tab-link">Treatment Options</a>
             <?php if ($providers): ?><a href="#providers" class="tab-link">Our Providers</a><?php endif; ?>
             <a href="#faq" class="tab-link">FAQs</a>
+            <a href="#quick-inquiry" class="tab-link">Request Callback</a>
         </div>
     </nav>
+
+    <div class="pt-10">
+        <?php
+        $help_names = array_map(fn ($k) => $services[$k]['name'], array_keys($page['help']));
+        render_tldr_box(
+            $c['name'] . ' Care in Wichita, KS — Key Facts',
+            $page['intro'] . ' At ANew Wichita (8080 E Central Ave, Wichita, KS), treatment options for ' . $c_lower . ' include ' . implode(', ', $help_names) . ' — available in person and via telehealth across Kansas.',
+            [
+                ['Condition', $c['name']],
+                ['Care Options', implode(' · ', $help_names)],
+                ['Location', 'East Wichita & Kansas Telehealth'],
+                ['Insurance', 'Aetna, BCBS, United, TRICARE, KanCare & self-pay'],
+            ],
+            'TL;DR · ' . $c['name'] . ' Overview'
+        );
+        ?>
+    </div>
 
     <!-- ============ SIGNS ============ -->
     <section id="signs" class="mx-auto max-w-site scroll-mt-40 px-5 py-14 sm:px-8 lg:py-20" aria-labelledby="signs-title">

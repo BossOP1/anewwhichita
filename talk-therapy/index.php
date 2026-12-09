@@ -103,6 +103,18 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php render_tldr_box(
+        'Talk Therapy & Counseling in Wichita, KS — Overview',
+        'ANew Wichita provides individual counseling, couples therapy (including Gottman Method & SYMBIS), and family therapy for children, teens, and adults at 8080 E Central Ave in East Wichita and via telehealth across Kansas. Our 10 licensed therapists and 2 supervised counselor interns coordinate directly with our in-house psychiatric medication providers when combined care is helpful.',
+        [
+            ['Therapy Types', 'Individual, Couples & Marriage, Family & Teen'],
+            ['Modalities', 'CBT, EMDR, Gottman Method, Narrative, Play Therapy'],
+            ['Self-Pay & Insurance', 'Major insurance, KanCare, TRICARE, plus $30 intern sessions'],
+            ['Locations', 'East Wichita office & statewide Kansas telehealth'],
+        ],
+        'TL;DR · Talk Therapy Wichita'
+    ); ?>
+
     <!-- ============ THERAPY TYPES ============ -->
     <section class="bg-white" aria-label="Types of therapy">
         <div class="mx-auto max-w-site px-5 py-14 sm:px-8 lg:py-20">

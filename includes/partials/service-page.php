@@ -73,6 +73,18 @@ $dot_list = function ($items, $cols = 'sm:grid-cols-2', $dot = 'bg-leaf') { ?>
         </div>
     </section>
 
+    <?php render_tldr_box(
+        $svc['name'] . ' at ANew Wichita (Wichita, KS)',
+        $svc['intro'] . ' Offered at our East Wichita office (8080 E Central Ave, Suite 190) and, where clinically appropriate, via Kansas telehealth with coordinated therapy and medication care.',
+        [
+            ['Service', $svc['name']],
+            ['Location', '8080 E Central Ave, Wichita, KS 67206'],
+            ['Insurance', 'Major commercial plans, TRICARE, KanCare & self-pay'],
+            ['Scheduling', $site['phone'] . ' or SimplePractice online'],
+        ],
+        'TL;DR · Service Summary'
+    ); ?>
+
     <?php foreach ($svc['blocks'] as $bi => $block): $id = $block['id'] ?? 'block-' . $bi; ?>
 
         <?php if ($block['type'] === 'text' && $bi === 0): ?>

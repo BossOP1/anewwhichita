@@ -3,7 +3,7 @@ require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/blog-posts.php';
 
 $page_title       = 'Mental Health Blog | Tips & Insights from ANew | Wichita, KS';
-$page_description = 'Practical, compassionate articles on anxiety, depression, ADHD, parenting, therapy and more from the team at ANew Mental Health in Wichita, Kansas.';
+$page_description = 'Practical, compassionate articles on anxiety, depression, ADHD, parenting, therapy and more from the team at ANew Wichita (Wichita, Kansas).';
 $canonical_path   = '/blog/';
 $current_page     = 'resources';
 
@@ -31,6 +31,18 @@ include __DIR__ . '/../includes/header.php';
             <p class="reveal text-lg leading-relaxed text-ink-soft lg:col-span-5">Practical, down-to-earth articles from our team on anxiety, depression, ADHD, parenting, therapy and taking care of your mind.</p>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Evidence-Based Mental Health Guides Written for Wichita & Kansas Families',
+        'Our clinical team publishes plain-language guides covering anxiety vs. stress, TMS therapy vs. antidepressants, navigating KanCare and private insurance in Sedgwick County, ADHD testing, trauma recovery, and choosing the right provider at ANew Wichita.',
+        [
+            ['Topics Covered', 'Anxiety, Depression, TMS, KanCare, ADHD & Therapy'],
+            ['Local Context', 'Wichita, Sedgwick County & Kansas telehealth'],
+            ['Clinical Care', '8080 E Central Ave, Suite 190, Wichita, KS'],
+            ['Need Support Now?', 'Schedule online or call ' . $site['phone']],
+        ],
+        'TL;DR · ANew Wichita Blog'
+    ); ?>
 
     <?php if ($featured): $fdate = new DateTimeImmutable($featured['date']); ?>
         <!-- ============ FEATURED ============ -->
@@ -72,24 +84,37 @@ include __DIR__ . '/../includes/header.php';
         </section>
     <?php endif; ?>
 
+    <?php
+    $blog_index_faqs = [
+        ['Are ANew Wichita blog articles written for patients in Wichita and Kansas?', 'Yes. While our mental health guides apply broadly, every article includes Kansas-specific guidance on local care options, KanCare and TRICARE insurance navigation, and in-person or telehealth services in Wichita and surrounding communities.'],
+        ['Can reading a blog article replace a mental health evaluation?', 'No. Our articles are designed for education and helping you decide on your next step. Only a licensed therapist or psychiatric provider can evaluate your symptoms and recommend a personalized treatment plan.'],
+        ['How do I talk to an ANew clinician about a topic I read on the blog?', 'Click Schedule an Appointment, call ' . $site['phone'] . ', or submit the callback form below and mention the topic or treatment you were reading about (such as TMS Therapy, EMDR, or ADHD assessment).'],
+    ];
+    render_faq_section('Blog & Mental Health Education FAQs', 'our articles and taking the next step', $blog_index_faqs, $site, 'faq', 'bg-white');
+    ?>
+
     <?php include __DIR__ . '/../includes/partials/visit-cta.php'; ?>
 
 </main>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@type'    => 'Blog',
-    'name'     => 'The ANew Mental Health Blog',
-    'url'      => $site['url'] . $canonical_path,
-    'description' => $page_description,
-    'blogPost' => array_map(fn ($s, $p) => [
-        '@type'         => 'BlogPosting',
-        'headline'      => $p['title'],
-        'url'           => $site['url'] . '/blog/' . $s . '/',
-        'datePublished' => $p['date'],
-    ], array_keys($blog_posts), $blog_posts),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'Blog',
+        'name'        => 'The ANew Wichita Blog',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+        'publisher'   => ['@id' => $site['url'] . '/#clinic'],
+        'blogPost'    => array_map(fn ($s, $p) => [
+            '@type'         => 'BlogPosting',
+            'headline'      => $p['title'],
+            'url'           => $site['url'] . '/blog/' . $s . '/',
+            'datePublished' => $p['date'],
+        ], array_keys($blog_posts), $blog_posts),
+    ],
+    faq_schema_node($blog_index_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Resources', '/resources/'], ['Blog', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -1,12 +1,12 @@
 <?php /** @var array $site @var array $services @var array $conditions */
 $address_full = $site['street'] . ', ' . $site['city'] . ', ' . $site['region'] . ' ' . $site['postal'];
-$map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental Health, ' . $address_full) . '&z=15&output=embed';
+$map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Wichita, ' . $address_full) . '&z=15&output=embed';
 ?>
 <footer class="bg-prairie-deep pb-28 pt-16 text-cream-200 sm:pb-12">
     <div class="mx-auto max-w-site px-5 sm:px-8">
         <div class="grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
-                <img src="/assets/images/brand/logo-white.png" alt="ANew Mental Health" class="h-20 w-auto" loading="lazy">
+                <img src="/assets/images/brand/logo-white.png" alt="ANew Wichita" class="h-20 w-auto" loading="lazy">
                 <p class="mt-5 max-w-sm font-serif text-xl italic leading-snug text-cream-100">“<?= e($site['tagline']) ?>.”</p>
                 <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream-200/80">Full-service mental health care for children, adolescents and adults in Wichita, Kansas.</p>
                 <div class="mt-6 flex gap-3">
@@ -19,25 +19,45 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental He
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 lg:col-span-8">
+            <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4 lg:col-span-8">
                 <div>
                     <h3 class="footer-h">Services</h3>
                     <ul class="footer-list">
                         <?php foreach ($services as $service): ?>
                             <li><a href="<?= e($service['url']) ?>"><?= e($service['name']) ?></a></li>
                         <?php endforeach; ?>
+                        <li><a href="/couples-therapy-wichita-ks/">Couples Therapy</a></li>
+                        <li><a href="/family-therapy-wichita-ks/">Family Therapy</a></li>
+                        <li><a href="/telehealth-therapy-kansas/">Kansas Telehealth</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-h">Conditions</h3>
+                    <h3 class="footer-h">Specialties</h3>
                     <ul class="footer-list">
-                        <?php foreach (array_slice($conditions, 0, 7, true) as $slug => $condition): ?>
+                        <?php foreach (array_slice($conditions, 0, 5, true) as $slug => $condition): ?>
                             <li><a href="/conditions/<?= e($slug) ?>/"><?= e($condition['name']) ?></a></li>
                         <?php endforeach; ?>
-                        <li><a href="/conditions/">View all →</a></li>
+                        <li><a href="/christian-counseling-wichita-ks/">Christian Counseling</a></li>
+                        <li><a href="/veterans-military-mental-health-wichita-ks/">Veterans &amp; Military</a></li>
+                        <li><a href="/postpartum-womens-mental-health-wichita-ks/">Women &amp; Postpartum</a></li>
+                        <li><a href="/kancare-therapist-wichita-ks/">KanCare Providers</a></li>
+                        <li><a href="/conditions/">All conditions →</a></li>
                     </ul>
                 </div>
-                <div class="col-span-2 sm:col-span-1">
+                <div>
+                    <h3 class="footer-h">Areas Served</h3>
+                    <ul class="footer-list">
+                        <li><a href="/east-wichita-mental-health/">East Wichita</a></li>
+                        <li><a href="/west-wichita-mental-health/">West Wichita</a></li>
+                        <li><a href="/andover-ks-mental-health/">Andover, KS</a></li>
+                        <li><a href="/derby-ks-mental-health/">Derby, KS</a></li>
+                        <li><a href="/maize-goddard-ks-mental-health/">Maize &amp; Goddard</a></li>
+                        <li><a href="/bel-aire-kechi-ks-mental-health/">Bel Aire &amp; Kechi</a></li>
+                        <li><a href="/college-hill-eastborough-wichita-mental-health/">College Hill &amp; Eastborough</a></li>
+                        <li><a href="/locations/">All Kansas areas →</a></li>
+                    </ul>
+                </div>
+                <div>
                     <h3 class="footer-h">ANew</h3>
                     <ul class="footer-list">
                         <li><a href="/about/">Our story</a></li>
@@ -87,7 +107,7 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental He
                 </dl>
             </div>
             <div class="relative overflow-hidden rounded-3xl bg-white/5 lg:col-span-7">
-                <?= consent_embed('map', $map_embed, 'Map showing ANew Mental Health at ' . $address_full, 'h-72 w-full border-0 lg:h-full lg:min-h-[340px]', 'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen', $site['maps_url'], true) ?>
+                <?= consent_embed('map', $map_embed, 'Map showing ANew Wichita at ' . $address_full, 'h-72 w-full border-0 lg:h-full lg:min-h-[340px]', 'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen', $site['maps_url'], true) ?>
             </div>
         </div>
         <?php endif; ?>

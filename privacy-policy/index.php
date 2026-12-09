@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Website Privacy Policy | ANew Mental Health Wichita';
-$page_description = 'How ANew Mental Health collects, uses and protects information when you visit anewwichita.com.';
+$page_title       = 'Website Privacy Policy | ANew Wichita';
+$page_description = 'How ANew Wichita collects, uses and protects information when you visit anewwichita.com.';
 $canonical_path   = '/privacy-policy/';
 
 $addr = e($site['street'] . ', ' . $site['city'] . ', ' . $site['region'] . ' ' . $site['postal']);
@@ -13,7 +13,7 @@ $doc = [
     'summary' => 'This policy explains what information we collect when you visit anewwichita.com, how we use it, and the choices you have. How we protect your health information as a patient is described separately in our Notice of Privacy Practices.',
     'sections' => [
         ['scope', 'Who we are and what this covers', '
-            <p>ANew Mental Health (“ANew,” “we,” “us”) is a mental health practice located at ' . $addr . '. This policy applies to our website, anewwichita.com. It does not apply to the third-party services we link to, such as our scheduling form or client portals, which have their own privacy policies.</p>
+            <p>ANew Wichita (“ANew,” “we,” “us”) is a mental health practice located at ' . $addr . '. This policy applies to our website, anewwichita.com. It does not apply to the third-party services we link to, such as our scheduling form or client portals, which have their own privacy policies.</p>
             <p class="note"><strong>Your health information is protected separately.</strong> Once you become a client, your protected health information is governed by HIPAA and described in our <a href="/notice-of-privacy-practices/">Notice of Privacy Practices</a>.</p>'],
         ['collect', 'Information we collect', '
             <h3>Information you choose to give us</h3>
@@ -56,7 +56,7 @@ $doc = [
         ['changes', 'Changes to this policy', '
             <p>We may update this policy from time to time. The effective date at the top of the page shows when it was last revised.</p>'],
         ['contact', 'Contact us', '
-            <p>ANew Mental Health<br>' . $addr . '<br>Phone: <a href="' . e($site['phone_href']) . '">' . e($site['phone']) . '</a><br>Email: <a href="mailto:' . e($legal['contact_email']) . '">' . e($legal['contact_email']) . '</a></p>'],
+            <p>ANew Wichita<br>' . $addr . '<br>Phone: <a href="' . e($site['phone_href']) . '">' . e($site['phone']) . '</a><br>Email: <a href="mailto:' . e($legal['contact_email']) . '">' . e($legal['contact_email']) . '</a></p>'],
     ],
 ];
 

@@ -1,14 +1,14 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Contact ANew Mental Health | 8080 E Central Ave, Wichita, KS';
-$page_description = 'Contact ANew Mental Health in Wichita, Kansas. Schedule an appointment, call (316) 260-3777, find directions to 8080 E Central Ave, Suite 190, or reach our client portals.';
+$page_title       = 'Contact ANew Wichita | 8080 E Central Ave, Wichita, KS';
+$page_description = 'Contact ANew Wichita (Wichita, Kansas). Schedule an appointment, call (316) 260-3777, find directions to 8080 E Central Ave, Suite 190, or reach our client portals.';
 $canonical_path   = '/contact-us/';
 $current_page     = 'contact';
 $og_image         = '/assets/images/office/front-desk.jpg';
 
 $address_full = $site['street'] . ', ' . $site['city'] . ', ' . $site['region'] . ' ' . $site['postal'];
-$map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Mental Health, ' . $address_full) . '&z=15&output=embed';
+$map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Wichita, ' . $address_full) . '&z=15&output=embed';
 
 $routes = [
     ['New to ANew?', 'Send a quick inquiry and our team will reach out shortly to get you scheduled with the right provider.', [['Schedule an Appointment', $site['schedule_url'], true]]],
@@ -70,6 +70,18 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php render_tldr_box(
+        'How to Contact & Visit ANew Wichita in East Wichita',
+        'ANew Wichita is located at 8080 E Central Ave, Suite 190, Wichita, KS 67206 (near Central Ave & Rock Rd). Call (316) 260-3777, fax referrals to (316) 260-9382, email info@anewwichita.com, or book online anytime via SimplePractice.',
+        [
+            ['Address', '8080 E Central Ave, Suite 190, Wichita, KS 67206'],
+            ['Phone / Fax', 'Call ' . $site['phone'] . ' · Fax ' . $site['fax']],
+            ['Email', $site['email']],
+            ['Online Scheduling', 'HIPAA-secure SimplePractice or callback form below'],
+        ],
+        'TL;DR · Contact & Directions'
+    ); ?>
+
     <!-- ============ HOW CAN WE HELP ============ -->
     <section class="mx-auto max-w-site px-5 py-14 sm:px-8 lg:py-20" aria-labelledby="help-title">
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -101,7 +113,7 @@ include __DIR__ . '/../includes/header.php';
                     <p class="eyebrow reveal text-ivy">Find us</p>
                     <h2 id="map-title" class="reveal mt-5 font-serif text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl">On East Central, <em class="italic text-clay">in east Wichita.</em></h2>
                     <address class="reveal mt-6 text-[17px] not-italic leading-relaxed text-ink-soft">
-                        ANew Mental Health<br><?= e($site['street']) ?><br><?= e($site['city']) ?>, <?= e($site['region']) ?> <?= e($site['postal']) ?>
+                        ANew Wichita<br><?= e($site['street']) ?><br><?= e($site['city']) ?>, <?= e($site['region']) ?> <?= e($site['postal']) ?>
                     </address>
                     <!-- TODO: add office hours and parking/entrance notes once confirmed with the office. -->
                 </div>
@@ -110,7 +122,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
             </div>
             <div class="relative min-h-[360px] lg:col-span-7">
-                <?= consent_embed('map', $map_embed, 'Map showing ANew Mental Health at ' . $address_full, 'h-full min-h-[360px] w-full border-0', 'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen', $site['maps_url']) ?>
+                <?= consent_embed('map', $map_embed, 'Map showing ANew Wichita at ' . $address_full, 'h-full min-h-[360px] w-full border-0', 'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen', $site['maps_url']) ?>
             </div>
         </div>
     </section>
@@ -139,43 +151,37 @@ include __DIR__ . '/../includes/header.php';
         </ul>
     </section>
 
+    <?php
+    $contact_faqs = [
+        ['How quickly can I get scheduled at ANew Wichita?', 'Submit a request through SimplePractice or our quick callback form below, or call ' . $site['phone'] . '. Our East Wichita front-desk team responds promptly to verify your insurance and match you with an available therapist or medication provider.'],
+        ['How do doctors and therapists send a referral to ANew?', 'Medical providers and therapists can fax patient referrals (including ADHD assessment referrals) to ' . $site['fax'] . ' or call ' . $site['phone'] . ' with questions.'],
+        ['Do I need to visit the Wichita office in person for every appointment?', 'No. While our clinic at 8080 E Central Ave, Suite 190 welcomes in-person visits, many therapists and medication providers also offer HIPAA-secure telehealth across Kansas.'],
+    ];
+    render_faq_section('Contact & Scheduling FAQs', 'reaching our Wichita office', $contact_faqs, $site, 'faq', 'bg-white');
+    ?>
+
+    <section class="mx-auto max-w-site px-5 py-14 sm:px-8 lg:py-20" aria-label="Quick contact form">
+        <div class="mx-auto max-w-4xl">
+            <?php include __DIR__ . '/../includes/partials/quick-inquiry.php'; ?>
+        </div>
+    </section>
+
 </main>
 
 <?php include __DIR__ . '/../includes/partials/person-dialog.php'; ?>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@graph' => [
-        [
-            '@type' => 'ContactPage',
-            'name' => 'Contact ANew Mental Health',
-            'url' => $site['url'] . $canonical_path,
-            'description' => $page_description,
-        ],
-        [
-            '@type' => 'MedicalClinic',
-            'name' => $site['name'],
-            'url' => $site['url'],
-            'telephone' => '+1-316-260-3777',
-            'faxNumber' => '+1-316-260-9382',
-            'email' => $site['email'],
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => $site['street'],
-                'addressLocality' => $site['city'],
-                'addressRegion' => $site['region'],
-                'postalCode' => $site['postal'],
-                'addressCountry' => 'US',
-            ],
-            'hasMap' => $site['maps_url'],
-        ],
-        ['@type' => 'BreadcrumbList', 'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Contact', 'item' => $site['url'] . $canonical_path],
-        ]],
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'ContactPage',
+        'name'        => 'Contact ANew Wichita',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+        'mainEntity'  => ['@id' => $site['url'] . '/#clinic'],
     ],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+    faq_schema_node($contact_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Contact', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

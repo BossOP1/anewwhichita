@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Meet Our Team | Therapists & Psychiatric Providers in Wichita, KS | ANew';
-$page_description = 'Meet the ANew Mental Health team in Wichita, Kansas — licensed therapists, a psychiatric nurse practitioner, counselor interns and the front office staff who’ll welcome you.';
+$page_description = 'Meet the ANew Wichita team in Wichita, Kansas — licensed therapists, a psychiatric nurse practitioner, counselor interns and the front office staff who’ll welcome you.';
 $canonical_path   = '/meet-our-team/';
 $current_page     = 'team';
 
@@ -40,6 +40,18 @@ include __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Meet ANew’s Therapists, Psychiatric Nurse Practitioners & Support Team in Wichita',
+        'ANew Wichita brings together 2 Psychiatric Mental Health Nurse Practitioners (Ashley Ludlum, APRN, PMHNP-BC and Irene Keny, APRN, PMHNP-BC), 10 licensed therapists (LCMFT, LSCSW, LMFT, LPC), 2 master’s-level counselor interns ($30/session self-pay), and dedicated front-office and TMS care coordinators at our East Wichita clinic and across Kansas via telehealth.',
+        [
+            ['Medication Providers', '2 PMHNP-BCs (children, teens & adults)'],
+            ['Licensed Therapists', '10 clinicians across CBT, EMDR, Gottman & Play Therapy'],
+            ['Low-Cost Intern Care', '$30 per session with supervised counselor interns'],
+            ['Insurance & Telehealth', 'Filter providers by specialty or telehealth above'],
+        ],
+        'TL;DR · Wichita Clinical Team'
+    ); ?>
 
     <!-- ============ FILTERS ============ -->
     <div id="directory" class="mx-auto max-w-site scroll-mt-28 px-5 sm:px-8">
@@ -120,26 +132,39 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php
+    $team_faqs = [
+        ['How do I choose the right therapist or medication provider at ANew?', 'You can filter our directory by role, condition, or telehealth availability above, or click any provider card to read their full bio and accepted insurance plans. If you are unsure who fits best, schedule an appointment or call ' . $site['phone'] . ' and our intake staff will match you based on your goals, age group, and insurance.'],
+        ['Do your Wichita providers see children, teens, couples, and veterans?', 'Yes. Barb Meyer, Christina Orrison, Jeremiah Coon, and Honora Cummings specialize in children and teens; Wes Smothermon, Chuck Edwards, Sid Mead, Katlynn Miller, Christina Orrison, and Lucas Shryock work with couples; and Army veteran Irene Keny, PMHNP-BC, retired military LCMFT Sid Mead, and Wes Smothermon support veterans and military families.'],
+        ['Do you offer affordable low-cost counseling in Wichita?', 'Yes. Supervised master’s-level counselor interns Katrina Amrine and Honora Cummings offer in-person and Kansas telehealth counseling sessions for $30 per session self-pay.'],
+    ];
+    render_faq_section('Team & Provider Matching FAQs', 'choosing an ANew provider in Wichita', $team_faqs, $site, 'faq', 'bg-white');
+    ?>
+
     <?php include __DIR__ . '/../includes/partials/visit-cta.php'; ?>
 
 </main>
 
 <?php include __DIR__ . '/../includes/partials/person-dialog.php'; ?>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'MedicalClinic',
-    'name' => $site['name'],
-    'url' => $site['url'] . $canonical_path,
-    'employee' => array_values(array_map(fn ($p) => array_filter([
-        '@type' => 'Person',
-        'name' => $p['name'],
-        'jobTitle' => trim($p['role'] . ($p['creds'] ? ' (' . $p['creds'] . ')' : '')),
-        'image' => $site['url'] . '/assets/images/team/' . $p['photo'],
-        'knowsAbout' => $p['focus'] ?: null,
-    ]), $team)),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'MedicalClinic',
+        '@id'         => $site['url'] . '/#clinic',
+        'name'        => $site['name'],
+        'url'         => $site['url'] . $canonical_path,
+        'employee'    => array_values(array_map(fn ($p) => array_filter([
+            '@type'      => 'Person',
+            'name'       => $p['name'],
+            'jobTitle'   => trim($p['role'] . ($p['creds'] ? ' (' . $p['creds'] . ')' : '')),
+            'image'      => $site['url'] . '/assets/images/team/' . $p['photo'],
+            'knowsAbout' => $p['focus'] ?: null,
+        ]), $team)),
+    ],
+    faq_schema_node($team_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Our Team', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

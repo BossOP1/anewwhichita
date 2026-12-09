@@ -3,7 +3,7 @@ require __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/icons.php';
 
 $page_title       = 'Conditions We Treat | Anxiety, Depression, ADHD, Trauma & More | ANew Wichita';
-$page_description = 'ANew Mental Health in Wichita, Kansas treats anxiety, depression, ADHD, trauma, grief, bipolar disorder, OCD, stress, addiction and more — for children, teens and adults.';
+$page_description = 'ANew Wichita (Wichita, Kansas) treats anxiety, depression, ADHD, trauma, grief, bipolar disorder, OCD, stress, addiction and more — for children, teens and adults.';
 $canonical_path   = '/conditions/';
 $current_page     = 'conditions';
 
@@ -38,6 +38,18 @@ include __DIR__ . '/../includes/header.php';
             </div>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Mental Health Conditions Treated at ANew in Wichita, KS',
+        'ANew Wichita treats anxiety, depression, ADHD, trauma & PTSD, grief, bipolar disorder, OCD, stress & burnout, childhood behavioral concerns, relationship conflict, addiction, and perinatal/postpartum mood conditions. Because our licensed therapists and Psychiatric Mental Health Nurse Practitioners work together in East Wichita and via Kansas telehealth, you can combine therapy, medication management, EMDR, play therapy, or TMS under one roof.',
+        [
+            ['Conditions Covered', '12 core pathways + life transitions & anger'],
+            ['Ages Treated', 'Children, teens, adults, couples & families'],
+            ['Treatment Modalities', 'Talk therapy, PMHNP meds, EMDR, Play Therapy, TMS'],
+            ['Getting Started', 'No diagnosis needed before your first visit'],
+        ],
+        'TL;DR · Conditions Directory'
+    ); ?>
 
     <!-- ============ GRID ============ -->
     <section class="mx-auto max-w-site px-5 pb-14 sm:px-8 lg:pb-20" aria-label="All conditions">
@@ -83,21 +95,35 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php
+    $conditions_faqs = [
+        ['Do I need an official diagnosis before scheduling at ANew Wichita?', 'No. Many Wichita clients reach out simply knowing they feel overwhelmed, anxious, exhausted, or stuck. Your clinician will listen to what you are experiencing during your intake and help clarify what is going on.'],
+        ['Can ANew treat multiple co-occurring conditions like anxiety, depression, and ADHD?', 'Yes. Anxiety, depression, trauma, and ADHD frequently overlap. Because ANew has therapists, T.O.V.A. ADHD testing, medication providers, EMDR clinicians, and Magstim TMS therapy in one Wichita clinic, your plan can address the full picture.'],
+        ['What if my struggle isn’t listed among the 12 main condition cards?', 'Our clinicians also treat self-esteem, anger management, perfectionism, church hurt, life transitions, and personality disorders. Call ' . $site['phone'] . ' or request a callback below and we will connect you with the right specialist.'],
+    ];
+    render_faq_section('Conditions & Diagnosis FAQs', 'what ANew treats in Wichita', $conditions_faqs, $site, 'faq', 'bg-white');
+    ?>
+
     <?php include __DIR__ . '/../includes/partials/visit-cta.php'; ?>
 
 </main>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'CollectionPage',
-    'name' => 'Conditions We Treat',
-    'url' => $site['url'] . $canonical_path,
-    'description' => $page_description,
-    'hasPart' => array_values(array_map(fn ($slug, $c) => [
-        '@type' => 'MedicalWebPage', 'name' => $c['name'], 'url' => $site['url'] . '/conditions/' . $slug . '/',
-    ], array_keys($conditions), $conditions)),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'CollectionPage',
+        'name'        => 'Conditions We Treat in Wichita, KS',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+        'hasPart'     => array_values(array_map(fn ($slug, $c) => [
+            '@type' => 'MedicalWebPage',
+            'name'  => $c['name'],
+            'url'   => $site['url'] . '/conditions/' . $slug . '/',
+        ], array_keys($conditions), $conditions)),
+    ],
+    faq_schema_node($conditions_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Conditions', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

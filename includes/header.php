@@ -1,8 +1,12 @@
 <?php
 /** @var array $site @var array $services */
-$page_title       = $page_title ?? $site['name'] . ' | Therapy & Medication Management in Wichita, KS';
-$resource_links   = [['/insurance/', 'Insurance & payment'], ['/faq/', 'FAQ'], ['/blog/', 'Blog']];
-$page_description = $page_description ?? 'ANew is a full-service mental health practice in Wichita, Kansas offering therapy, medication management, ADHD assessment, EMDR and now TMS therapy for children, adolescents and adults.';
+require_once __DIR__ . '/seo-helpers.php';
+$page_title       = $page_title ?? $site['name'] . ' | Therapy, Medication Management & TMS in Wichita, KS';
+$resource_links   = [['/insurance/', 'Insurance & payment'], ['/kancare-therapist-wichita-ks/', 'KanCare & Medicaid'], ['/locations/', 'Wichita & KS locations'], ['/faq/', 'FAQ'], ['/blog/', 'Blog']];
+$page_description = $page_description ?? 'ANew Wichita is a full-service psychiatric and counseling clinic at 8080 E Central Ave in Wichita, Kansas offering talk therapy, medication management, ADHD assessment, EMDR, play therapy and FDA-cleared TMS therapy for children, teens and adults.';
+$canonical_url    = $site['url'] . ($canonical_path ?? '/');
+$og_img_url       = $site['url'] . ($og_image ?? $hero_image);
+$og_type          = $og_type ?? 'website';
 ?>
 <!doctype html>
 <html lang="en" class="scroll-smooth">
@@ -12,15 +16,27 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
     <script>document.documentElement.classList.add('js');</script>
     <title><?= e($page_title) ?></title>
     <meta name="description" content="<?= e($page_description) ?>">
-    <?php if (!empty($noindex)): ?><meta name="robots" content="noindex">
-    <?php endif; ?>    <link rel="canonical" href="<?= e($site['url'] . ($canonical_path ?? '/')) ?>">
+    <?php if (!empty($noindex)): ?><meta name="robots" content="noindex, nofollow">
+    <?php else: ?><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <?php endif; ?>
+    <meta name="geo.region" content="US-KS">
+    <meta name="geo.placename" content="Wichita, Kansas">
+    <link rel="canonical" href="<?= e($canonical_url) ?>">
     <link rel="icon" href="/assets/images/brand/favicon.png">
     <meta name="theme-color" content="#FBF8F3">
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?= e($og_type) ?>">
+    <meta property="og:site_name" content="<?= e($site['name']) ?>">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="<?= e($canonical_url) ?>">
     <meta property="og:title" content="<?= e($page_title) ?>">
     <meta property="og:description" content="<?= e($page_description) ?>">
-    <meta property="og:image" content="<?= e($site['url'] . ($og_image ?? $hero_image)) ?>">
+    <meta property="og:image" content="<?= e($og_img_url) ?>">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($page_title) ?>">
+    <meta name="twitter:description" content="<?= e($page_description) ?>">
+    <meta name="twitter:image" content="<?= e($og_img_url) ?>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,26 +74,78 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
     <script type="application/ld+json">
     <?= json_encode([
         '@context' => 'https://schema.org',
-        '@type' => 'MedicalClinic',
-        'name' => $site['name'],
-        'alternateName' => 'ANew Wichita',
-        'slogan' => $site['tagline'],
-        'url' => $site['url'],
-        'logo' => $site['url'] . '/assets/images/brand/logo-color.png',
-        'telephone' => '+1-316-260-3777',
-        'faxNumber' => '+1-316-260-9382',
-        'medicalSpecialty' => 'Psychiatric',
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => $site['street'],
-            'addressLocality' => $site['city'],
-            'addressRegion' => $site['region'],
-            'postalCode' => $site['postal'],
-            'addressCountry' => 'US',
+        '@graph' => [
+            [
+                '@type' => ['MedicalClinic', 'LocalBusiness'],
+                '@id' => $site['url'] . '/#clinic',
+                'name' => $site['name'],
+                'alternateName' => ['ANew', 'ANew Wichita, KS'],
+                'slogan' => $site['tagline'],
+                'description' => 'Full-service mental health clinic in East Wichita, Kansas providing individual, couples and family therapy, psychiatric medication management, T.O.V.A. ADHD assessment, EMDR trauma therapy, child play therapy, and FDA-cleared Magstim TMS therapy in person and via Kansas telehealth.',
+                'url' => $site['url'],
+                'logo' => $site['url'] . '/assets/images/brand/logo-color.png',
+                'image' => $site['url'] . '/assets/images/office/reception.jpg',
+                'telephone' => '+1-316-260-3777',
+                'faxNumber' => '+1-316-260-9382',
+                'email' => $site['email'],
+                'priceRange' => '$$',
+                'currenciesAccepted' => 'USD',
+                'paymentAccepted' => 'Insurance, KanCare, TRICARE, Cash, Credit Card, CareCredit, HSA, FSA',
+                'medicalSpecialty' => ['Psychiatric', 'MentalHealth'],
+                'foundingDate' => '2022-04-11',
+                'founder' => [
+                    ['@type' => 'Person', 'name' => 'Wes Smothermon', 'jobTitle' => 'LCMFT, Co-Founder'],
+                    ['@type' => 'Person', 'name' => 'Cari Smothermon', 'jobTitle' => 'RN, BSN, Co-Founder'],
+                ],
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => $site['street'],
+                    'addressLocality' => $site['city'],
+                    'addressRegion' => $site['region'],
+                    'postalCode' => $site['postal'],
+                    'addressCountry' => 'US',
+                ],
+                'hasMap' => $site['maps_url'],
+                'areaServed' => [
+                    ['@type' => 'City', 'name' => 'Wichita, KS'],
+                    ['@type' => 'City', 'name' => 'Andover, KS'],
+                    ['@type' => 'City', 'name' => 'Derby, KS'],
+                    ['@type' => 'City', 'name' => 'Maize, KS'],
+                    ['@type' => 'City', 'name' => 'Goddard, KS'],
+                    ['@type' => 'City', 'name' => 'Bel Aire, KS'],
+                    ['@type' => 'City', 'name' => 'Kechi, KS'],
+                    ['@type' => 'City', 'name' => 'Park City, KS'],
+                    ['@type' => 'City', 'name' => 'Valley Center, KS'],
+                    ['@type' => 'City', 'name' => 'Augusta, KS'],
+                    ['@type' => 'City', 'name' => 'Rose Hill, KS'],
+                    ['@type' => 'City', 'name' => 'El Dorado, KS'],
+                    ['@type' => 'City', 'name' => 'Newton, KS'],
+                    ['@type' => 'AdministrativeArea', 'name' => 'Sedgwick County, KS'],
+                    ['@type' => 'AdministrativeArea', 'name' => 'Butler County, KS'],
+                    ['@type' => 'State', 'name' => 'Kansas'],
+                ],
+                'knowsAbout' => [
+                    'Talk Therapy', 'Psychotherapy', 'Psychiatric Medication Management', 'TMS Therapy',
+                    'Transcranial Magnetic Stimulation', 'ADHD Assessment', 'T.O.V.A. Testing',
+                    'EMDR Therapy', 'Play Therapy', 'Couples Counseling', 'Christian Counseling',
+                    'Postpartum Mental Health', 'Anxiety Treatment', 'Depression Treatment', 'KanCare Mental Health',
+                ],
+                'availableService' => array_map(fn ($s) => [
+                    '@type' => 'MedicalTherapy',
+                    'name' => $s['name'],
+                    'url' => $site['url'] . $s['url'],
+                ], array_values($services)),
+                'sameAs' => [$site['facebook'], $site['instagram'], $site['maps_url']],
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $site['url'] . '/#website',
+                'name' => $site['name'],
+                'url' => $site['url'],
+                'publisher' => ['@id' => $site['url'] . '/#clinic'],
+                'inLanguage' => 'en-US',
+            ],
         ],
-        'areaServed' => ['Wichita, KS', 'Sedgwick County, KS', 'Kansas'],
-        'availableService' => array_map(fn ($s) => ['@type' => 'MedicalTherapy', 'name' => $s['name']], array_values($services)),
-        'sameAs' => [$site['facebook'], $site['instagram']],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
     </script>
 </head>
@@ -102,7 +170,7 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
 <!-- Header -->
 <header id="site-header" class="sticky top-0 z-40 border-b border-transparent transition-all duration-300" data-header>
     <div class="mx-auto flex max-w-site items-center justify-between gap-4 px-5 py-3.5 sm:px-8 xl:gap-6">
-        <a href="/" class="flex items-center gap-3" aria-label="ANew Mental Health — home">
+        <a href="/" class="flex items-center gap-3" aria-label="ANew Wichita — home">
             <img src="/assets/images/brand/logo-color.png" alt="ANew" class="h-14 w-auto" width="45" height="56">
             <span class="block whitespace-nowrap border-l border-cream-300 pl-3 text-[10px] font-semibold uppercase leading-[1.5] tracking-[0.18em] text-ink-mute sm:text-[10.5px] sm:tracking-[0.2em] lg:hidden min-[1400px]:block">Mental Health<br>Wichita, Kansas</span>
         </a>
@@ -128,6 +196,12 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
                                     </a>
                                 </li>
                             <?php endforeach; ?>
+                            <li class="mt-1 border-t border-cream-200 pt-1">
+                                <a href="/couples-therapy-wichita-ks/" class="block rounded-xl px-4 py-2 text-[13.5px] hover:bg-cream-100">Couples &amp; Marriage Therapy</a>
+                            </li>
+                            <li>
+                                <a href="/telehealth-therapy-kansas/" class="block rounded-xl px-4 py-2 text-[13.5px] hover:bg-cream-100">Telehealth Across Kansas</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

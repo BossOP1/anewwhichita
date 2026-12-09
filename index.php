@@ -56,6 +56,18 @@ include __DIR__ . '/includes/header.php';
         </ul>
     </section>
 
+    <?php render_tldr_box(
+        'Full-Service Mental Health Care in Wichita, KS — In One Place',
+        'ANew Wichita is a family-founded psychiatric and counseling practice at 8080 E Central Ave, Suite 190 in East Wichita, Kansas. Our multidisciplinary team of licensed therapists, counselor interns, and Psychiatric Mental Health Nurse Practitioners (PMHNPs) provides talk therapy, medication management, T.O.V.A. ADHD assessments, EMDR trauma therapy, play therapy, and FDA-cleared Magstim TMS therapy for children, teens, and adults — in person and via telehealth statewide across Kansas.',
+        [
+            ['Clinic Location', '8080 E Central Ave, Suite 190, Wichita, KS 67206'],
+            ['Phone & Scheduling', $site['phone'] . ' · Online via SimplePractice'],
+            ['Insurance Accepted', 'Aetna, Ambetter, BCBS, Cigna, TRICARE, TriWest, UMR, United & KanCare'],
+            ['Areas Served', 'Wichita, Andover, Derby, Maize, Goddard, Bel Aire & KS Telehealth'],
+        ],
+        'TL;DR · Wichita Mental Health Overview'
+    ); ?>
+
     <!-- ============ ABOUT / WHO WE ARE ============ -->
     <section id="about" class="mx-auto max-w-site scroll-mt-28 px-5 py-14 sm:px-8 lg:py-20">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
@@ -86,7 +98,7 @@ include __DIR__ . '/includes/header.php';
                 <a href="/about/" class="reveal mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline">Read our story <span aria-hidden="true">→</span></a>
             </div>
             <figure class="reveal lg:col-span-6" style="--d: 120ms">
-                <img src="/assets/images/office/reception.jpg" alt="The bright reception area of ANew Mental Health in East Wichita, with the ANew logo on the wall" class="aspect-[5/4] w-full rounded-4xl object-cover object-[80%_50%] lg:aspect-[1/1]" loading="lazy">
+                <img src="/assets/images/office/reception.jpg" alt="The bright reception area of ANew Wichita in East Wichita, with the ANew logo on the wall" class="aspect-[5/4] w-full rounded-4xl object-cover object-[80%_50%] lg:aspect-[1/1]" loading="lazy">
             </figure>
         </div>
     </section>
@@ -351,10 +363,66 @@ include __DIR__ . '/includes/header.php';
         </div>
     </section>
 
+    <!-- ============ WICHITA & SOUTH CENTRAL KANSAS SERVICE AREAS ============ -->
+    <section class="mx-auto max-w-site px-5 pb-14 sm:px-8 lg:pb-16" aria-labelledby="areas-title">
+        <div class="rounded-4xl bg-cream-100 p-7 sm:p-10">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                    <p class="eyebrow text-ivy">Serving Greater Wichita &amp; Kansas</p>
+                    <h2 id="areas-title" class="mt-3 font-serif text-3xl font-light tracking-tight sm:text-4xl">Local care in East Wichita, <em class="italic text-clay">telehealth across Kansas.</em></h2>
+                </div>
+                <a href="/locations/" class="text-sm font-semibold text-ink underline underline-offset-4 hover:text-clay">Explore all service areas →</a>
+            </div>
+            <ul class="mt-7 flex flex-wrap gap-2">
+                <?php foreach ([
+                    ['/east-wichita-mental-health/', 'East Wichita'],
+                    ['/west-wichita-mental-health/', 'West Wichita'],
+                    ['/college-hill-eastborough-wichita-mental-health/', 'College Hill & Eastborough'],
+                    ['/andover-ks-mental-health/', 'Andover, KS'],
+                    ['/derby-ks-mental-health/', 'Derby, KS'],
+                    ['/maize-goddard-ks-mental-health/', 'Maize & Goddard'],
+                    ['/bel-aire-kechi-ks-mental-health/', 'Bel Aire & Kechi'],
+                    ['/valley-center-park-city-ks-mental-health/', 'Valley Center & Park City'],
+                    ['/augusta-rose-hill-el-dorado-ks-mental-health/', 'Augusta, Rose Hill & El Dorado'],
+                    ['/telehealth-therapy-kansas/', 'Kansas Statewide Telehealth'],
+                ] as [$area_url, $area_label]): ?>
+                    <li><a href="<?= e($area_url) ?>" class="inline-flex rounded-full border border-cream-300 bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-ink"><?= e($area_label) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </section>
+
+    <?php
+    $home_faqs = [
+        ['What mental health services does ANew Wichita offer in Wichita, KS?', 'ANew Wichita provides individual, couples, and family talk therapy, psychiatric medication management for children and adults, T.O.V.A. ADHD assessments, EMDR trauma therapy, child play therapy, and FDA-cleared Magstim TMS therapy for depression. Both in-person visits at 8080 E Central Ave and Kansas telehealth appointments are available.'],
+        ['How do I schedule an appointment at ANew Wichita?', 'You can request an appointment anytime through our HIPAA-secure SimplePractice online scheduling link, submit the quick callback form below, or call our East Wichita front desk at ' . $site['phone'] . '. You do not need to know your exact diagnosis first — we help match you with the right provider.'],
+        ['Which insurance plans and KanCare plans does ANew accept?', 'ANew is contracted with Aetna, Ambetter, Blue Cross Blue Shield, Cigna, Healthy Blue (KanCare), Sunflower Health Plan (KanCare), TRICARE / TriWest, UMR, and UnitedHealthcare (Commercial & KanCare Community Plan). We also accept cash, major credit cards, CareCredit, HSA, and FSA, plus $30 self-pay sessions with our supervised counselor interns.'],
+        ['Do you offer therapy and medication management for children and teens in Wichita?', 'Yes. ANew treats children, adolescents, and adults. We offer play therapy for younger kids (roughly ages 3–12), teen counseling, T.O.V.A. ADHD testing, pediatric and adolescent medication management, and Magstim TMS therapy as an FDA-cleared add-on for ages 15–21 with depression.'],
+        ['Where is ANew Wichita located in Wichita?', 'Our office is located at ' . $site['street'] . ', ' . $site['city'] . ', ' . $site['region'] . ' ' . $site['postal'] . ' in East Wichita near Central Ave and Rock Rd, convenient to Andover, Derby, Eastborough, College Hill, Bel Aire, and surrounding Sedgwick and Butler County communities.'],
+    ];
+    render_faq_section('Wichita Mental Health FAQs', 'getting started at ANew in Wichita', $home_faqs, $site, 'faq', 'bg-white', ['View all FAQs →', '/faq/']);
+    ?>
+
     <?php include __DIR__ . '/includes/partials/visit-cta.php'; ?>
 
 </main>
 
 <?php include __DIR__ . '/includes/partials/person-dialog.php'; ?>
+
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'WebPage',
+        '@id'         => $site['url'] . '/#webpage',
+        'url'         => $site['url'] . '/',
+        'name'        => $site['name'] . ' | Therapy, Medication Management & TMS in Wichita, KS',
+        'description' => 'Full-service mental health therapy, psychiatric medication management, ADHD assessment, EMDR, play therapy and TMS therapy in Wichita, KS.',
+        'isPartOf'    => ['@id' => $site['url'] . '/#website'],
+        'about'       => ['@id' => $site['url'] . '/#clinic'],
+    ],
+    faq_schema_node($home_faqs),
+    breadcrumb_schema_node([['Home', '/']], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

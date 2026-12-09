@@ -1,0 +1,3 @@
+<?php
+$slug = 'kancare-therapist-wichita-ks';
+require __DIR__ . '/../includes/specialty-bootstrap.php';

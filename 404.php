@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/includes/config.php';
 
-$page_title       = 'Page Not Found | ANew Mental Health';
+$page_title       = 'Page Not Found | ANew Wichita';
 $page_description = 'We couldn’t find that page.';
 $noindex          = true;
 $canonical_path   = '/404/';

@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'About ANew Mental Health | Our Story & Mission | Wichita, KS';
+$page_title       = 'About ANew Wichita | Our Story & Mission | Wichita, KS';
 $page_description = 'ANew is a family-run, multidisciplinary mental health practice in Wichita, Kansas. Meet the people behind ANew, our mission, and the values that guide our care.';
 $canonical_path   = '/about/';
 $current_page     = 'about';
@@ -39,6 +39,18 @@ include __DIR__ . '/../includes/header.php';
             </figure>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Who Is ANew Wichita (Wichita, KS)?',
+        'Founded in Wichita on April 11, 2022 by Wes Smothermon, LCMFT, and Cari Smothermon, RN, BSN, ANew Wichita is a family-run, multidisciplinary clinic built around collaborative whole-person care. Therapists, Psychiatric Mental Health Nurse Practitioners, counselor interns, and support staff work under one roof at 8080 E Central Ave, Suite 190 so clients never feel passed around between disconnected clinics.',
+        [
+            ['Founded', 'April 11, 2022 in Wichita, KS'],
+            ['Founders', 'Wes Smothermon, LCMFT & Cari Smothermon, RN, BSN'],
+            ['Care Philosophy', 'Collaborative, whole-person, optional Christian faith integration'],
+            ['Formats', 'East Wichita in-person office & Kansas telehealth'],
+        ],
+        'TL;DR · About ANew Wichita'
+    ); ?>
 
     <!-- ============ OUR STORY ============ -->
     <section id="people" class="scroll-mt-24 px-3 sm:px-4" aria-labelledby="story-title">
@@ -140,33 +152,31 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php
+    $about_faqs = [
+        ['What makes ANew Wichita different from other Wichita counseling clinics?', 'At ANew, licensed therapists, psychiatric medication providers (PMHNPs), TMS technicians, and front-office staff work together in one coordinated team. Instead of managing separate clinics for talk therapy, medication management, ADHD testing, and TMS, your providers collaborate behind the scenes on one unified care plan.'],
+        ['Is ANew a Christian counseling practice?', 'Our founders and several clinicians share a Christian faith, and optional faith integration is warmly welcomed whenever a client requests it. At the same time, ANew serves every person in Wichita regardless of background, belief system, or walk of life with evidence-based, judgment-free clinical care.'],
+        ['Who founded ANew Wichita?', 'ANew was co-founded in 2022 by Wes Smothermon, LCMFT, and his wife Cari Smothermon, RN, BSN, to create a warm, home-like Wichita practice where clinicians support each other and clients feel genuinely known.'],
+    ];
+    render_faq_section('About ANew FAQs', 'our Wichita practice and team approach', $about_faqs, $site, 'faq', 'bg-white');
+    ?>
+
     <?php include __DIR__ . '/../includes/partials/visit-cta.php'; ?>
 
 </main>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'AboutPage',
-    'name' => 'About ANew Mental Health',
-    'url' => $site['url'] . $canonical_path,
-    'description' => $page_description,
-    'mainEntity' => [
-        '@type' => 'MedicalClinic',
-        'name' => $site['name'],
-        'founder' => [
-            ['@type' => 'Person', 'name' => 'Wes Smothermon', 'jobTitle' => 'LCMFT'],
-            ['@type' => 'Person', 'name' => 'Cari Smothermon', 'jobTitle' => 'RN, BSN'],
-        ],
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'AboutPage',
+        'name'        => 'About ANew Wichita',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+        'mainEntity'  => ['@id' => $site['url'] . '/#clinic'],
     ],
-    'breadcrumb' => [
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'About', 'item' => $site['url'] . $canonical_path],
-        ],
-    ],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+    faq_schema_node($about_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['About', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

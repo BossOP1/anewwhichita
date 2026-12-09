@@ -67,6 +67,17 @@ foreach (glob('blog/*/index.php') as $blogPage) {
     $pages[$blogPage] = substr($blogPage, 0, -3) . 'html';
 }
 
+// Keyword-focused specialty pages + hyperlocal Wichita/Kansas location pages
+$pages['locations/index.php'] = 'locations/index.html';
+require 'includes/specialties-content.php';
+foreach (array_keys($specialties) as $specSlug) {
+    $pages[$specSlug . '/index.php'] = $specSlug . '/index.html';
+}
+require 'includes/locations-content.php';
+foreach (array_keys($locations) as $locSlug) {
+    $pages[$locSlug . '/index.php'] = $locSlug . '/index.html';
+}
+
 // Folders copied wholesale into dist/: images (brand, team, office,
 // scenery), css/site.css and js/main.js.
 $assetDirs = ['assets'];
@@ -151,7 +162,7 @@ foreach ($pages as $srcFile => $outFile) {
 
     // Each page starts from a clean slate: includes/header.php falls back to
     // defaults only when these are unset, so leftovers would carry over.
-    unset($page_title, $page_description, $canonical_path, $current_page, $og_image, $svc, $slug, $doc, $noindex, $post);
+    unset($page_title, $page_description, $canonical_path, $current_page, $og_image, $og_type, $svc, $slug, $doc, $noindex, $post, $spec, $loc, $inquiry_default_service, $hide_footer_visit, $form_uid);
 
     $_SERVER['SCRIPT_NAME'] = '/' . $srcFile;
 
@@ -204,7 +215,7 @@ foreach ($rootFiles as $file) {
     }
 }
 
-/* ---- sitemap.xml + robots.txt ------------------------------------- */
+/* ---- sitemap.xml + robots.txt + llms.txt ----------------------------- */
 
 $noIndex = ['404.html', 'thank-you/index.html'];
 $urls = [];
@@ -213,13 +224,100 @@ foreach ($pages as $src => $out) {
         continue;
     }
     $path = '/' . preg_replace('#(^|/)index\.html$#', '$1', $out);
-    $urls[] = '  <url><loc>' . htmlspecialchars($site['url'] . $path) . '</loc><lastmod>' . date('Y-m-d') . '</lastmod></url>';
+    $priority = match (true) {
+        $path === '/' => '1.0',
+        in_array($path, ['/talk-therapy/', '/mental-health-medication-management/', '/adhd-assessment/', '/emdr-therapy/', '/play-therapy/', '/services/tms-therapy/', '/locations/', '/insurance/', '/contact-us/'], true) => '0.9',
+        str_starts_with($path, '/privacy-policy/') || str_starts_with($path, '/terms-of-use/') || str_starts_with($path, '/nondiscrimination/') || str_starts_with($path, '/accessibility/') || str_starts_with($path, '/notice-of-privacy-practices/') || str_starts_with($path, '/good-faith-estimate/') => '0.5',
+        default => '0.8',
+    };
+    $urls[] = '  <url><loc>' . htmlspecialchars($site['url'] . $path) . '</loc><lastmod>' . date('Y-m-d') . '</lastmod><changefreq>weekly</changefreq><priority>' . $priority . '</priority></url>';
 }
 file_put_contents('dist/sitemap.xml', "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" . implode("\n", $urls) . "\n</urlset>\n");
 if (!file_exists('dist/robots.txt')) {
-    file_put_contents('dist/robots.txt', "User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: {$site['url']}/sitemap.xml\n");
+    $robots = implode("\n", [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /thank-you/',
+        '',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'User-agent: Applebot-Extended',
+        'Allow: /',
+        '',
+        "Sitemap: {$site['url']}/sitemap.xml",
+        "LLMs-txt: {$site['url']}/llms.txt",
+        '',
+    ]);
+    file_put_contents('dist/robots.txt', $robots);
 }
-echo "Wrote:   sitemap.xml (" . count($urls) . " URLs), robots.txt\n";
+
+// GEO / AI Answer Engine discovery file
+require_once 'includes/blog-posts.php';
+$llmsLines = [
+    "# {$site['name']} (Wichita, Kansas)",
+    "",
+    "> Full-service outpatient mental health clinic in East Wichita, KS offering individual, couples, and family talk therapy, psychiatric medication management (PMHNP-BC), T.O.V.A. ADHD assessment, EMDR trauma therapy, child play therapy, and FDA-cleared Magstim Horizon 3.0 TMS therapy for children, teens, and adults — in person and via statewide Kansas telehealth.",
+    "",
+    "## Clinic Facts",
+    "- **Address**: {$site['street']}, {$site['city']}, {$site['region']} {$site['postal']}",
+    "- **Phone**: {$site['phone']}",
+    "- **Fax**: {$site['fax']}",
+    "- **Email**: {$site['email']}",
+    "- **Online Scheduling (HIPAA-Secure SimplePractice)**: {$site['schedule_url']}",
+    "- **Accepted Insurance**: Aetna, Ambetter, Blue Cross Blue Shield, Cigna, TRICARE / TriWest Healthcare Alliance, UMR, UnitedHealthcare, and KanCare (Healthy Blue, Sunflower Health Plan, UnitedHealthcare Community Plan).",
+    "- **Self-Pay & Financing**: Cash, major credit cards, HSA, FSA, CareCredit, and $30/session supervised counselor interns.",
+    "",
+    "## Core Services",
+];
+foreach ($services as $svcItem) {
+    $llmsLines[] = "- [{$svcItem['name']}]({$site['url']}{$svcItem['url']}): {$svcItem['blurb']}";
+}
+$llmsLines[] = "";
+$llmsLines[] = "## Specialty Care Pages";
+foreach ($specialties as $spSlug => $sp) {
+    $llmsLines[] = "- [{$sp['short_name']}]({$site['url']}/{$spSlug}/): {$sp['page_description']}";
+}
+$llmsLines[] = "";
+$llmsLines[] = "## Wichita & South Central Kansas Locations";
+$llmsLines[] = "- [All Wichita & Kansas Service Areas]({$site['url']}/locations/): East Wichita office & statewide Kansas telehealth.";
+foreach ($locations as $locSlug => $locItem) {
+    $llmsLines[] = "- [{$locItem['area_name']}]({$site['url']}/{$locSlug}/): {$locItem['page_description']}";
+}
+$llmsLines[] = "";
+$llmsLines[] = "## Conditions Treated";
+foreach ($conditions as $cSlug => $cItem) {
+    $llmsLines[] = "- [{$cItem['name']}]({$site['url']}/conditions/{$cSlug}/): {$cItem['blurb']}";
+}
+$llmsLines[] = "";
+$llmsLines[] = "## Recent Blog Articles";
+foreach ($blog_posts as $bSlug => $bItem) {
+    $llmsLines[] = "- [{$bItem['title']}]({$site['url']}/blog/{$bSlug}/): {$bItem['excerpt']}";
+}
+$llmsLines[] = "";
+$llmsLines[] = "## Key Practice Pages";
+$llmsLines[] = "- [About ANew Wichita]({$site['url']}/about/): Family-run Wichita clinic founded in 2022 by Wes Smothermon, LCMFT, and Cari Smothermon, RN, BSN.";
+$llmsLines[] = "- [Meet Our Team]({$site['url']}/meet-our-team/): Directory of 19 therapists, psychiatric nurse practitioners, counselor interns, and support staff.";
+$llmsLines[] = "- [Insurance & Payment]({$site['url']}/insurance/): Accepted insurance plans, KanCare, TRICARE, CareCredit, HSA/FSA.";
+$llmsLines[] = "- [FAQ]({$site['url']}/faq/): Answers on starting therapy, insurance, ADHD referrals, and TMS.";
+$llmsLines[] = "- [Contact Us]({$site['url']}/contact-us/): Directions, phone, fax, and appointment scheduling.";
+file_put_contents('dist/llms.txt', implode("\n", $llmsLines) . "\n");
+echo "Wrote:   sitemap.xml (" . count($urls) . " URLs), robots.txt, llms.txt\n";
 
 /* ---- Sanity checks -------------------------------------------------- */
 

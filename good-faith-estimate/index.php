@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Good Faith Estimate | No Surprises Act Notice | ANew Mental Health';
-$page_description = 'Under the No Surprises Act, uninsured and self-pay clients have the right to a Good Faith Estimate of the cost of their care at ANew Mental Health.';
+$page_title       = 'Good Faith Estimate | No Surprises Act Notice | ANew Wichita';
+$page_description = 'Under the No Surprises Act, uninsured and self-pay clients have the right to a Good Faith Estimate of the cost of their care at ANew Wichita.';
 $canonical_path   = '/good-faith-estimate/';
 
 $doc = [

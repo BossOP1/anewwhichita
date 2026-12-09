@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Mental Health Careers in Wichita, KS | Join the ANew Team';
-$page_description = 'Therapist, intern, PMHNP and medication provider careers at ANew Mental Health in Wichita, Kansas — a collaborative, growth-oriented practice built on whole-person care.';
+$page_description = 'Therapist, intern, PMHNP and medication provider careers at ANew Wichita (Wichita, Kansas) — a collaborative, growth-oriented practice built on whole-person care.';
 $canonical_path   = '/mental-health-careers-wichita-ks/';
 $current_page     = 'careers';
 $og_image         = '/assets/images/office/front-desk.jpg';
@@ -67,6 +67,18 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php render_tldr_box(
+        'Mental Health Careers at ANew in Wichita, KS — Summary',
+        'ANew Wichita welcomes inquiries from licensed Kansas therapists (LMSW, LSCSW, LPC, LCPC, LMFT, LCMFT), counseling interns and practicum students, Psychiatric Mental Health Nurse Practitioners (PMHNPs), psychiatrists, and student nurse practitioners seeking a collaborative, values-driven East Wichita practice with full front-office billing and scheduling support.',
+        [
+            ['Open Pathways', 'Therapists, PMHNPs, Interns & Student NPs'],
+            ['Location', '8080 E Central Ave, Suite 190, Wichita, KS & Telehealth'],
+            ['Support Included', 'Front-desk intake, billing, EHR & peer consultation'],
+            ['How to Apply', 'Submit the application form below or call ' . $site['phone']],
+        ],
+        'TL;DR · Wichita Mental Health Jobs'
+    ); ?>
+
     <!-- ============ WHO WE ARE ============ -->
     <section class="px-3 sm:px-4" aria-labelledby="who-title">
         <div class="rounded-4xl bg-prairie-deep text-cream-100">
@@ -76,7 +88,7 @@ include __DIR__ . '/../includes/header.php';
                     <h2 id="who-title" class="reveal mt-5 font-serif text-4xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl">Whole-person care, <em class="italic text-wheat">together.</em></h2>
                 </div>
                 <div class="reveal space-y-5 text-[17px] leading-relaxed text-cream-100/85 lg:col-span-7">
-                    <p>ANew Mental Health is a multidisciplinary mental health team passionate about whole-person care. We recognize that mental health doesn’t exist in isolation — it’s deeply connected to family, community, and physical well-being.</p>
+                    <p>ANew Wichita is a multidisciplinary mental health team passionate about whole-person care. We recognize that mental health doesn’t exist in isolation — it’s deeply connected to family, community, and physical well-being.</p>
                     <p>We are a collaborative, growth-oriented practice dedicated to serving our community with integrity and heart. Each of us — therapists, medication providers, students, and front office alike — plays a vital role in creating a space where people feel seen, supported, and empowered.</p>
                     <p>Our providers are committed to professional excellence and compassion. We value authenticity, clinical integrity, and a culture of mutual respect.</p>
                 </div>
@@ -187,16 +199,29 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php
+    $careers_faqs = [
+        ['Does ANew provide administrative and billing support for clinicians?', 'Yes. Our East Wichita front office and billing team handles intake scheduling, insurance verification, and claims so therapists and PMHNPs can focus on client care.'],
+        ['Do you accept counseling interns and student nurse practitioners in Wichita?', 'Yes. ANew welcomes master’s-level counselor interns, practicum students, and student nurse practitioners looking for clinical mentorship and supervision in Wichita, Kansas.'],
+        ['Can providers offer both in-person and telehealth sessions?', 'Yes. Clinicians at ANew have flexible scheduling options, including in-person care at 8080 E Central Ave and Kansas telehealth.'],
+    ];
+    render_faq_section('Careers at ANew FAQs', 'working at ANew in Wichita', $careers_faqs, $site, 'faq', 'bg-white');
+    ?>
+
 </main>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'WebPage',
-    'name' => 'Careers at ANew Mental Health',
-    'url' => $site['url'] . $canonical_path,
-    'description' => $page_description,
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'WebPage',
+        'name'        => 'Mental Health Careers in Wichita, KS | ANew Wichita',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+        'about'       => ['@id' => $site['url'] . '/#clinic'],
+    ],
+    faq_schema_node($careers_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Careers', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -2,8 +2,8 @@
 require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/blog-posts.php';
 
-$page_title       = 'Resources | Insurance, FAQ & Blog | ANew Mental Health | Wichita, KS';
-$page_description = 'Helpful resources from ANew Mental Health in Wichita, Kansas: insurance and payment information, answers to common questions, and articles from our team.';
+$page_title       = 'Resources | Insurance, FAQ & Blog | ANew Wichita';
+$page_description = 'Helpful resources from ANew Wichita (Wichita, Kansas): insurance and payment information, answers to common questions, and articles from our team.';
 $canonical_path   = '/resources/';
 $current_page     = 'resources';
 
@@ -29,6 +29,18 @@ include __DIR__ . '/../includes/header.php';
             <p class="reveal text-lg leading-relaxed text-ink-soft lg:col-span-5">Whether you’re checking your coverage, wondering what to expect, or looking for something to read, start here.</p>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'ANew Patient Resources, Insurance & Wichita Care Guides',
+        'Access ANew Wichita’s insurance & KanCare guide, frequently asked questions, clinical blog articles, Wichita & South Central Kansas service area pages, Good Faith Estimate, HIPAA privacy practices, and direct SimplePractice Client Portal.',
+        [
+            ['Client Portal', 'anewwichita.clientsecure.me'],
+            ['Crisis Support (24/7)', '988 Lifeline · COMCARE (316) 660-7500'],
+            ['Insurance Verification', 'Call ' . $site['phone'] . ' or view plans'],
+            ['Service Areas', 'East Wichita & statewide Kansas telehealth'],
+        ],
+        'TL;DR · Patient Resources'
+    ); ?>
 
     <!-- ============ HUB CARDS ============ -->
     <section class="mx-auto max-w-site px-5 pb-14 sm:px-8 lg:pb-20" aria-label="Resource sections">
@@ -94,8 +106,30 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <?php
+    $resources_faqs = [
+        ['How do current ANew clients log in to the client portal?', 'Existing clients can message their provider, view upcoming appointments, and sign forms through the SimplePractice Client Portal at anewwichita.clientsecure.me.'],
+        ['Who can I call in Sedgwick County during a mental health crisis?', 'If you or someone you know is in immediate crisis, call or text 988 for the Suicide & Crisis Lifeline, call Sedgwick County COMCARE Crisis Services 24/7 at (316) 660-7500, or call 911.'],
+        ['Where can I verify insurance or self-pay Good Faith Estimates?', 'Visit our Insurance & Payment page or Good Faith Estimate notice, or call our Wichita front desk at ' . $site['phone'] . '.'],
+    ];
+    render_faq_section('Patient Resources FAQs', 'ANew portals, crisis lines, and policies', $resources_faqs, $site, 'faq', 'bg-white');
+    ?>
+
     <?php include __DIR__ . '/../includes/partials/visit-cta.php'; ?>
 
 </main>
+
+<?php
+render_schema_graph([
+    [
+        '@type'       => 'CollectionPage',
+        'name'        => 'Patient Resources | ANew Wichita',
+        'url'         => $site['url'] . $canonical_path,
+        'description' => $page_description,
+    ],
+    faq_schema_node($resources_faqs),
+    breadcrumb_schema_node([['Home', '/'], ['Resources', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

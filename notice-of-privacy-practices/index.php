@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Notice of Privacy Practices (HIPAA) | ANew Mental Health Wichita';
-$page_description = 'How ANew Mental Health may use and disclose your protected health information, and your rights under HIPAA.';
+$page_title       = 'Notice of Privacy Practices (HIPAA) | ANew Wichita';
+$page_description = 'How ANew Wichita may use and disclose your protected health information, and your rights under HIPAA.';
 $canonical_path   = '/notice-of-privacy-practices/';
 
 /* Based on the structure of the HHS model Notice of Privacy Practices.
@@ -59,7 +59,7 @@ $doc = [
             <p>We can change the terms of this notice, and the changes will apply to all information we have about you. The new notice will be available upon request, in our office, and on our website.</p>'],
         ['complaints', 'Complaints', '
             <p>You can complain if you feel we have violated your rights by contacting our Privacy Officer:</p>
-            <p>' . e($legal['privacy_officer']) . '<br>ANew Mental Health, ' . $addr . '<br>' . e($site['phone']) . ' · <a href="mailto:' . e($legal['contact_email']) . '">' . e($legal['contact_email']) . '</a></p>
+            <p>' . e($legal['privacy_officer']) . '<br>ANew Wichita, ' . $addr . '<br>' . e($site['phone']) . ' · <a href="mailto:' . e($legal['contact_email']) . '">' . e($legal['contact_email']) . '</a></p>
             <p>You can also file a complaint with the U.S. Department of Health and Human Services Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling 1-877-696-6775, or visiting <a href="https://www.hhs.gov/ocr/complaints/" target="_blank" rel="noopener">www.hhs.gov/ocr/complaints</a>.</p>
             <p>We will not retaliate against you for filing a complaint.</p>'],
     ],

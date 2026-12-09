@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Accessibility Statement | ANew Mental Health Wichita';
-$page_description = 'ANew Mental Health is committed to making our website and our care accessible to everyone.';
+$page_title       = 'Accessibility Statement | ANew Wichita';
+$page_description = 'ANew Wichita is committed to making our website and our care accessible to everyone.';
 $canonical_path   = '/accessibility/';
 
 $doc = [

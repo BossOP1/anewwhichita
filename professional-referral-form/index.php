@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Professional Referral Form | Refer a Patient to ANew Mental Health | Wichita, KS';
-$page_description = 'Providers can refer patients to ANew Mental Health in Wichita, Kansas for therapy, medication management and ADHD assessment. Submit a referral online or fax it to ' . $site['fax'] . '.';
+$page_title       = 'Professional Referral Form | Refer a Patient to ANew Wichita | Wichita, KS';
+$page_description = 'Providers can refer patients to ANew Wichita (Wichita, Kansas) for therapy, medication management and ADHD assessment. Submit a referral online or fax it to ' . $site['fax'] . '.';
 $canonical_path   = '/professional-referral-form/';
 $current_page     = 'contact';
 

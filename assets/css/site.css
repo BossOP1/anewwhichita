@@ -173,6 +173,10 @@ a.tag:hover { background: var(--cream-200); color: var(--ink); }
 .blog-prose strong { color: var(--ink); font-weight: 600; }
 .blog-prose blockquote { margin-top: 2rem; margin-bottom: 2rem; border-left: 3px solid var(--leaf); padding: .25rem 0 .25rem 1.5rem; font-family: Fraunces, Georgia, serif; font-size: 1.35rem; line-height: 1.5; color: var(--ink); }
 .blog-prose .note { border-radius: 1.25rem; background: var(--cream-100); padding: 1rem 1.25rem; font-size: 16px; }
+.blog-prose table { width: 100%; border-collapse: collapse; margin-top: 1.75rem; margin-bottom: 1.75rem; font-size: 15.5px; background: #fff; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cream-200); }
+.blog-prose th, .blog-prose td { padding: .85rem 1rem; text-align: left; border-bottom: 1px solid var(--cream-200); vertical-align: top; }
+.blog-prose th { background: var(--cream-100); font-weight: 700; color: var(--ink); font-size: 14px; }
+.blog-prose tr:last-child td { border-bottom: 0; }
 
 /* Forms */
 .form-label { display: block; margin-bottom: .45rem; font-size: .875rem; font-weight: 600; color: var(--ink); }

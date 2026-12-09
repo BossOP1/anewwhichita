@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Insurance & Payment | Mental Health Care in Wichita, KS | ANew';
-$page_description = 'See which insurance plans ANew Mental Health accepts in Wichita, Kansas — including KanCare — and learn about self-pay, CareCredit, HSA and FSA.';
+$page_description = 'See which insurance plans ANew Wichita accepts in Wichita, Kansas — including KanCare — and learn about self-pay, CareCredit, HSA and FSA.';
 $canonical_path   = '/insurance/';
 $current_page     = 'resources';
 
@@ -56,6 +56,18 @@ include __DIR__ . '/../includes/header.php';
             </ul>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Mental Health Insurance & Payment Options in Wichita, KS',
+        'ANew Wichita is contracted with Aetna, Ambetter, Blue Cross Blue Shield, Cigna, Healthy Blue (KanCare), Sunflower Health Plan (KanCare), TriWest / TRICARE, UMR, and UnitedHealthcare (Commercial & KanCare Community Plan). We also accept cash, major credit cards, HSA, FSA, CareCredit financing, and offer $30 self-pay counseling with supervised interns.',
+        [
+            ['KanCare Plans', 'Healthy Blue, Sunflower Health Plan, UHC Community Plan'],
+            ['Military / VA', 'TRICARE & TriWest Healthcare Alliance'],
+            ['Self-Pay Options', 'Cash, Card, HSA, FSA, CareCredit & $30 intern rate'],
+            ['Verify Coverage', 'Call ' . $site['phone'] . ' or request a callback below'],
+        ],
+        'TL;DR · Insurance & Rates'
+    ); ?>
 
     <!-- ============ PAYMENT OPTIONS ============ -->
     <section class="px-3 sm:px-4" aria-labelledby="pay-title">

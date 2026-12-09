@@ -2,8 +2,8 @@
 require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/faqs.php';
 
-$page_title       = 'Frequently Asked Questions | ANew Mental Health | Wichita, KS';
-$page_description = 'Answers to common questions about getting started at ANew Mental Health in Wichita, Kansas: insurance and KanCare, telehealth, therapy, medication management, ADHD assessment and TMS.';
+$page_title       = 'Frequently Asked Questions | ANew Wichita';
+$page_description = 'Answers to common questions about getting started at ANew Wichita (Wichita, Kansas): insurance and KanCare, telehealth, therapy, medication management, ADHD assessment and TMS.';
 $canonical_path   = '/faq/';
 $current_page     = 'resources';
 
@@ -29,6 +29,18 @@ include __DIR__ . '/../includes/header.php';
             <p class="reveal text-lg leading-relaxed text-ink-soft lg:col-span-5">Here’s what people ask us most. Don’t see your question? Call us at <a href="<?= e($site['phone_href']) ?>" class="font-semibold text-ink underline underline-offset-4"><?= e($site['phone']) ?></a>. We’re happy to help.</p>
         </div>
     </section>
+
+    <?php render_tldr_box(
+        'Quick Answers About Mental Health Care at ANew Wichita',
+        'ANew Wichita accepts Aetna, Ambetter, Blue Cross Blue Shield, Cigna, TRICARE/TriWest, UMR, UnitedHealthcare, and KanCare plans, offers both East Wichita in-person visits and Kansas telehealth, serves children, teens, and adults, and provides therapy, medication management, T.O.V.A. ADHD testing, EMDR, play therapy, and Magstim TMS therapy.',
+        [
+            ['Clinic Address', '8080 E Central Ave, Suite 190, Wichita, KS 67206'],
+            ['Phone / Scheduling', $site['phone'] . ' · SimplePractice'],
+            ['Self-Pay & Financing', 'Cash, Card, CareCredit, HSA, FSA & $30 intern rate'],
+            ['Referrals Needed?', 'Required for ADHD assessments; not required for therapy'],
+        ],
+        'TL;DR · Frequently Asked Questions'
+    ); ?>
 
     <!-- ============ FAQ ============ -->
     <section class="border-t border-cream-200 bg-white" aria-label="Questions by topic">
@@ -73,16 +85,12 @@ include __DIR__ . '/../includes/header.php';
 
 </main>
 
-<script type="application/ld+json">
-<?= json_encode([
-    '@context'   => 'https://schema.org',
-    '@type'      => 'FAQPage',
-    'mainEntity' => array_merge(...array_map(fn ($g) => array_map(fn ($qa) => [
-        '@type' => 'Question',
-        'name'  => $qa[0],
-        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]],
-    ], $g['items']), $faq_groups)),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
-</script>
+<?php
+$all_faq_items = array_merge(...array_map(fn ($g) => $g['items'], $faq_groups));
+render_schema_graph([
+    faq_schema_node($all_faq_items),
+    breadcrumb_schema_node([['Home', '/'], ['Resources', '/resources/'], ['FAQ', $canonical_path]], $site['url']),
+]);
+?>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>

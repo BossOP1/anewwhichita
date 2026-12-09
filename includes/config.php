@@ -1,6 +1,6 @@
 <?php
 /**
- * ANew Mental Health Wichita — site data.
+ * ANew Wichita — site data.
  *
  * Everything the homepage renders lives here so copy, links and people can be
  * updated without touching markup. Bios and contact details are taken from the
@@ -11,6 +11,13 @@ if (!function_exists('e')) {
     function e(?string $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower(string $string, ?string $encoding = null): string
+    {
+        return strtolower($string);
     }
 }
 
@@ -39,7 +46,7 @@ if (!function_exists('consent_embed')) {
 }
 
 $site = [
-    'name'        => 'ANew Mental Health',
+    'name'        => 'ANew Wichita',
     'short_name'  => 'ANew',
     'tagline'     => 'We exist because people matter',
     'url'         => 'https://anewwichita.com',
@@ -307,7 +314,7 @@ $team = [
             . "After graduation, I plan to pursue my Play Therapy certification through the Wichita State University Play Therapy Center. This will allow me to provide developmentally appropriate and evidence-based therapy for children and families.\n\n"
             . "I hold a Bachelor of Arts in Education (grades K–9) as well as a Bachelor of General Studies, both from Wichita State University. I have over 12 years of experience working directly with children in educational settings. I’ve supported students across a wide range of ages, developmental levels, and emotional needs. My background as a teacher has given me a strong foundation in child development, emotional regulation, classroom behavior, and collaboration with families.\n\n"
             . "Working with children has always been my passion. Over the years, I have supported children through academic challenges, emotional stress, behavioral concerns, and major life transitions. This experience has naturally led me into the field of mental health counseling. There, I can combine my educational background with therapeutic care to help children feel safe, understood, and empowered.\n\n"
-            . "I have been married for 32 years and am the proud mother of three children. These experiences continue to shape my compassionate, family-centered approach to therapy. I am grateful for the opportunity to be part of the ANew Mental Health team and look forward to supporting children and families in their healing journey.",
+            . "I have been married for 32 years and am the proud mother of three children. These experiences continue to shape my compassionate, family-centered approach to therapy. I am grateful for the opportunity to be part of the ANew Wichita team and look forward to supporting children and families in their healing journey.",
     ],
     'cari-smothermon' => [
         'name' => 'Cari Smothermon', 'creds' => 'RN, BSN', 'lane' => 'office',

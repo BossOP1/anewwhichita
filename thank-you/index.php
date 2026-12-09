@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Thank You | ANew Mental Health';
-$page_description = 'Thanks for reaching out to ANew Mental Health.';
+$page_title       = 'Thank You | ANew Wichita';
+$page_description = 'Thanks for reaching out to ANew Wichita.';
 $noindex          = true;
 $canonical_path   = '/thank-you/';
 
