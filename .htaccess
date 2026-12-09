@@ -1,0 +1,79 @@
+# ANew Wichita: Apache / LiteSpeed config for Hostinger.
+# Upload the CONTENTS of dist/ (after `php build.php`) to public_html/.
+# build.php copies this file into dist/ automatically.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# ---- Force HTTPS and the bare domain (www → anewwichita.com) ----------
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://anewwichita.com/$1 [R=301,L,NE]
+
+# ---- Old site → new site (301) ----------------------------------------
+# NE keeps the "#section" in the target from being encoded as %23.
+
+RewriteRule ^index\.(php|html)$ / [R=301,L]
+
+# Team sub-pages are now sections on /meet-our-team/
+RewriteRule ^(meet-our-team|staff-positions)/med-providers/?$  /meet-our-team/#medication [R=301,L,NE]
+RewriteRule ^(meet-our-team|staff-positions)/therapists/?$     /meet-our-team/#therapists [R=301,L,NE]
+RewriteRule ^(meet-our-team|staff-positions)/office-staff/?$   /meet-our-team/#office     [R=301,L,NE]
+RewriteRule ^staff-positions(/.*)?$                            /meet-our-team/            [R=301,L]
+
+# Staff archive and individual bios → that person's card (opens the bio)
+RewriteRule ^staff/?$                                                  /meet-our-team/                   [R=301,L]
+RewriteRule ^staff/christina-wankum/?$                                 /meet-our-team/#christina-orrison [R=301,L,NE]
+RewriteRule ^staff/counselor-intern-wichita-ks-katrina-amrine/?$       /meet-our-team/#katrina-amrine    [R=301,L,NE]
+RewriteRule ^staff/([a-z0-9-]+)/?$                                     /meet-our-team/#$1                [R=301,L,NE]
+
+# Other old pages
+RewriteRule ^client-portal/?$          https://anewwichita.clientsecure.me [R=301,L]
+RewriteRule ^schedule-appointment/?$   /contact-us/                        [R=301,L]
+RewriteRule ^services/?$               /#services                          [R=301,L,NE]
+RewriteRule ^locations\.kml$           /contact-us/                        [R=301,L]
+
+# Old Yoast sitemaps → the new single sitemap
+RewriteRule ^(sitemap_index|page-sitemap|staff-sitemap|staff_position-sitemap|geo-sitemap)\.xml$ /sitemap.xml [R=301,L]
+
+# WordPress leftovers
+RewriteRule ^(feed|wp-admin)(/.*)?$  / [R=301,L]
+RewriteRule ^wp-login\.php$          / [R=301,L]
+
+# ---- Clean URLs: /about → /about/ (served from about/index.html) -------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+# ---- Security headers ---------------------------------------------------
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+
+# Images and video cache 30 days; CSS/JS/HTML always revalidate so edits show at once
+<FilesMatch "\.(jpe?g|png|webp|gif|svg|ico|mp4|webm|woff2?)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(css|js|html)$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+# ---- Compression ------------------------------------------------------
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Never serve build sources if they're uploaded by mistake
+<FilesMatch "\.(md|toml)$">
+Require all denied
+</FilesMatch>
