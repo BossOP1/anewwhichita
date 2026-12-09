@@ -1,6 +1,7 @@
 <?php
 /** @var array $site @var array $services */
 $page_title       = $page_title ?? $site['name'] . ' | Therapy & Medication Management in Wichita, KS';
+$resource_links   = [['/insurance/', 'Insurance & payment'], ['/faq/', 'FAQ'], ['/blog/', 'Blog']];
 $page_description = $page_description ?? 'ANew is a full-service mental health practice in Wichita, Kansas offering therapy, medication management, ADHD assessment, EMDR and now TMS therapy for children, adolescents and adults.';
 ?>
 <!doctype html>
@@ -157,8 +158,20 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
                     </div>
                 </li>
                 <li><a class="nav-link" href="/meet-our-team/"<?= ($current_page ?? '') === 'team' ? ' aria-current="page"' : '' ?>>Our Team</a></li>
-                <li><a class="nav-link" href="/insurance/"<?= ($current_page ?? '') === 'insurance' ? ' aria-current="page"' : '' ?>>Insurance</a></li>
-                <li class="hidden xl:block"><a class="nav-link" href="/blog/"<?= ($current_page ?? '') === 'blog' ? ' aria-current="page"' : '' ?>>Blog</a></li>
+                <li class="group relative">
+                    <a class="nav-link inline-flex items-center gap-1" href="/resources/" aria-haspopup="true"<?= ($current_page ?? '') === 'resources' ? ' aria-current="page"' : '' ?>>
+                        Resources
+                        <svg class="h-3.5 w-3.5 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+                    </a>
+                    <div class="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        <ul class="rounded-2xl border border-cream-200 bg-white p-2 shadow-xl shadow-ink/5">
+                            <?php foreach ($resource_links as [$rurl, $rlabel]): ?>
+                                <li><a href="<?= e($rurl) ?>" class="block rounded-xl px-4 py-2.5 hover:bg-cream-100"><?= e($rlabel) ?></a></li>
+                            <?php endforeach; ?>
+                            <li class="mt-1 border-t border-cream-200 pt-1"><a href="/resources/" class="block rounded-xl px-4 py-2.5 text-[13.5px] font-semibold text-ink hover:bg-cream-100">All resources →</a></li>
+                        </ul>
+                    </div>
+                </li>
                 <li><a class="nav-link" href="/contact-us/"<?= ($current_page ?? '') === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a></li>
             </ul>
         </nav>
@@ -210,8 +223,15 @@ $page_description = $page_description ?? 'ANew is a full-service mental health p
                 </div>
             </details>
             <a class="mobile-link" href="/meet-our-team/" data-menu-close>Our team</a>
-            <a class="mobile-link" href="/insurance/" data-menu-close>Insurance & payment</a>
-            <a class="mobile-link" href="/blog/" data-menu-close>Blog</a>
+            <details class="border-b border-cream-200">
+                <summary class="flex cursor-pointer list-none items-center justify-between py-4 font-medium">Resources <span aria-hidden="true">+</span></summary>
+                <div class="pb-3 text-base">
+                    <?php foreach ($resource_links as [$rurl, $rlabel]): ?>
+                        <a class="block py-2 text-ink-soft" href="<?= e($rurl) ?>"><?= e($rlabel) ?></a>
+                    <?php endforeach; ?>
+                    <a class="block py-2 font-semibold" href="/resources/">All resources →</a>
+                </div>
+            </details>
             <a class="mobile-link" href="/contact-us/" data-menu-close>Contact & directions</a>
         </nav>
         <div class="mt-6 text-sm">

@@ -8,7 +8,7 @@ $post             = $blog_posts[$slug];
 $page_title       = $post['title'] . ' | ANew Mental Health Blog | Wichita, KS';
 $page_description = $post['excerpt'];
 $canonical_path   = '/blog/' . $slug . '/';
-$current_page     = 'blog';
+$current_page     = 'resources';
 $og_image         = $post['image'];
 
 include __DIR__ . '/header.php';

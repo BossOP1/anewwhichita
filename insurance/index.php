@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/config.php';
 $page_title       = 'Insurance & Payment | Mental Health Care in Wichita, KS | ANew';
 $page_description = 'See which insurance plans ANew Mental Health accepts in Wichita, Kansas — including KanCare — and learn about self-pay, CareCredit, HSA and FSA.';
 $canonical_path   = '/insurance/';
-$current_page     = 'insurance';
+$current_page     = 'resources';
 
 $faqs = [
     ['Do you accept my insurance?', 'ANew is contracted with many major plans, including Aetna, Ambetter, Blue Cross Blue Shield, Cigna, Healthy Blue, Sunflower Health Plan, TriWest, UMR and UnitedHealthcare. Each provider is in network with different plans, so call us at ' . $site['phone'] . ' and we’ll check for you.'],
@@ -25,7 +25,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="mx-auto max-w-site px-5 pb-14 pt-10 sm:px-8 lg:pb-20 lg:pt-14" aria-labelledby="page-title">
         <div class="max-w-3xl">
                 <nav aria-label="Breadcrumb" class="reveal text-sm text-ink-mute">
-                    <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span class="text-ink">Insurance &amp; Payment</span>
+                    <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/resources/" class="hover:text-ink">Resources</a> <span aria-hidden="true">/</span> <span class="text-ink">Insurance &amp; Payment</span>
                 </nav>
                 <p class="eyebrow reveal mt-8 text-ivy">Insurance &amp; payment</p>
                 <h1 id="page-title" class="reveal mt-5 font-serif text-[2.6rem] font-light leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.2rem]">

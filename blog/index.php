@@ -5,7 +5,7 @@ require __DIR__ . '/../includes/blog-posts.php';
 $page_title       = 'Mental Health Blog | Tips & Insights from ANew | Wichita, KS';
 $page_description = 'Practical, compassionate articles on anxiety, depression, ADHD, parenting, therapy and more from the team at ANew Mental Health in Wichita, Kansas.';
 $canonical_path   = '/blog/';
-$current_page     = 'blog';
+$current_page     = 'resources';
 
 $featured_slug = array_key_first($blog_posts);
 $featured      = $featured_slug ? $blog_posts[$featured_slug] : null;
@@ -19,7 +19,7 @@ include __DIR__ . '/../includes/header.php';
     <!-- ============ PAGE HERO ============ -->
     <section class="mx-auto max-w-site px-5 pb-10 pt-10 sm:px-8 lg:pb-14 lg:pt-14" aria-labelledby="page-title">
         <nav aria-label="Breadcrumb" class="reveal text-sm text-ink-mute">
-            <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <span class="text-ink">Blog</span>
+            <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span> <a href="/resources/" class="hover:text-ink">Resources</a> <span aria-hidden="true">/</span> <span class="text-ink">Blog</span>
         </nav>
         <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-7">

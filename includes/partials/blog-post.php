@@ -10,6 +10,7 @@ $more      = array_slice(array_filter($blog_posts, fn ($k) => $k !== $slug, ARRA
         <header class="mx-auto max-w-site px-5 pb-10 pt-10 sm:px-8 lg:pb-14 lg:pt-14">
             <nav aria-label="Breadcrumb" class="reveal text-sm text-ink-mute">
                 <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span>
+                <a href="/resources/" class="hover:text-ink">Resources</a> <span aria-hidden="true">/</span>
                 <a href="/blog/" class="hover:text-ink">Blog</a> <span aria-hidden="true">/</span>
                 <span class="text-ink"><?= e($post['title']) ?></span>
             </nav>
