@@ -99,7 +99,7 @@ include __DIR__ . '/../includes/header.php';
     $conditions_faqs = [
         ['Do I need an official diagnosis before scheduling at ANew Wichita?', 'No. Many Wichita clients reach out simply knowing they feel overwhelmed, anxious, exhausted, or stuck. Your clinician will listen to what you are experiencing during your intake and help clarify what is going on.'],
         ['Can ANew treat multiple co-occurring conditions like anxiety, depression, and ADHD?', 'Yes. Anxiety, depression, trauma, and ADHD frequently overlap. Because ANew has therapists, T.O.V.A. ADHD testing, medication providers, EMDR clinicians, and Magstim TMS therapy in one Wichita clinic, your plan can address the full picture.'],
-        ['What if my struggle isn’t listed among the 12 main condition cards?', 'Our clinicians also treat self-esteem, anger management, perfectionism, church hurt, life transitions, and personality disorders. Call ' . $site['phone'] . ' or request a callback below and we will connect you with the right specialist.'],
+        ['What if my struggle isn’t listed among the 12 main condition cards?', 'Our clinicians also treat self-esteem, anger management, perfectionism, church hurt, life transitions, and personality disorders. Call ' . $site['phone'] . ' or schedule online via SimplePractice and we will connect you with the right specialist.'],
     ];
     render_faq_section('Conditions & Diagnosis FAQs', 'what ANew treats in Wichita', $conditions_faqs, $site, 'faq', 'bg-white');
     ?>

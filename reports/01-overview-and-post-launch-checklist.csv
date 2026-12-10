@@ -3,7 +3,7 @@
 "Build & Audit Summary","Total Rendered Pages in dist/","59 pages","57 indexable HTML pages + 404.html + thank-you/index.html (verified via php build.php)"
 "Build & Audit Summary","Sitemap URLs (dist/sitemap.xml)","57 URLs","Includes priorities (1.0, 0.9, 0.8, 0.5), changefreq=weekly, lastmod=2026-12-09"
 "Build & Audit Summary","Static Assets Copied","73 files","0 missing asset references and 0 unbuilt internal page links"
-"Build & Audit Summary","Automated SEO/Schema Audit","0 issues across 57 indexable pages","Verified valid JSON-LD, FAQPage schema, BreadcrumbList schema, TL;DR block, <form>, Schedule CTA, and unique <title> on all 57 indexable pages"
+"Build & Audit Summary","Automated SEO/Schema Audit","0 issues across 57 indexable pages","Verified valid JSON-LD, FAQPage schema, BreadcrumbList schema, TL;DR block, Schedule CTA, and unique <title> on all 57 indexable pages"
 "Content Expansion","New Keyword-Focused Specialty Pages","10 pages","Couples, Family, Christian Counseling, Kansas Telehealth, Veterans/TRICARE, Women/Postpartum, Teen Care, CBT, Treatment-Resistant Depression, KanCare"
 "Content Expansion","New Hyperlocal Wichita & KS Pages","10 pages","/locations/ hub + East Wichita, West Wichita, College Hill/Eastborough, Andover, Derby, Maize/Goddard, Bel Aire/Kechi, Valley Center/Park City/Newton, Augusta/Rose Hill/El Dorado"
 "Content Expansion","December 2026 Blog Articles","3 posts (2 brand new)","2 new long-form December 2026 posts (1,514 & 1,439 total words) + 1 existing December 2026 post upgraded with TL;DR & FAQs"

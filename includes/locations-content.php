@@ -37,7 +37,7 @@ $locations = [
             ['Where exactly is ANew Wichita in East Wichita?', 'Our office is at 8080 E Central Ave, Suite 190, Wichita, KS 67206, along East Central Avenue near Rock Road.'],
             ['Is TMS therapy available at your East Wichita office?', 'Yes. Our Magstim Horizon 3.0 TMS suite is inside our 8080 E Central Ave clinic, making 5-day-a-week visits convenient for East Wichita residents and commuters.'],
             ['Do you accept WSU students or East Wichita families with BCBS or Aetna?', 'Yes. Most of our therapists and Ashley Ludlum (PMHNP-BC) accept Blue Cross Blue Shield and Aetna, and our counselor interns also offer $30/session self-pay care.'],
-            ['How do I book an East Wichita appointment?', 'Schedule anytime via SimplePractice, submit our callback form below, or call (316) 260-3777.'],
+            ['How do I book an East Wichita appointment?', 'Schedule anytime via our HIPAA-secure SimplePractice online form or call (316) 260-3777.'],
         ],
     ],
 
@@ -73,7 +73,7 @@ $locations = [
             ['Can West Wichita clients do therapy or medication appointments online?', 'Yes. Nearly all ANew therapists and Ashley Ludlum (PMHNP-BC) offer HIPAA-secure telehealth so West Wichita residents can meet from home or work.'],
             ['When do West Wichita patients need to come into the East Wichita office?', 'Computerized T.O.V.A. ADHD testing, Magstim TMS sessions, and in-person-only sessions (such as play therapy for young children) take place at 8080 E Central Ave, Suite 190.'],
             ['Do you accept Blue Cross Blue Shield and KanCare for West Wichita families?', 'Yes. BCBS, Aetna, UnitedHealthcare, TRICARE, Healthy Blue, Sunflower Health Plan, and UHC Community Plan are accepted across our clinical team.'],
-            ['How do I start?', 'Call (316) 260-3777, book via SimplePractice, or submit the callback form below.'],
+            ['How do I start?', 'Call (316) 260-3777 or book anytime via our SimplePractice online scheduling form.'],
         ],
     ],
 
@@ -284,7 +284,7 @@ $locations = [
         'faqs'             => [
             ['Can Newton and Valley Center residents do therapy and medication follow-ups via telehealth?', 'Yes. Because our clinicians are licensed in Kansas, clients in Newton, Hesston, Valley Center, and Park City can meet securely online from home.'],
             ['Do you accept KanCare plans from Harvey and Sedgwick County?', 'Yes. Several ANew therapists are in-network with Healthy Blue, Sunflower Health Plan, and UnitedHealthcare Community Plan.'],
-            ['How do I schedule from Valley Center, Park City, or Newton?', 'Click Schedule an Appointment, submit the callback form below, or call (316) 260-3777.'],
+            ['How do I schedule from Valley Center, Park City, or Newton?', 'Click Schedule an Appointment to open our SimplePractice form or call (316) 260-3777.'],
         ],
     ],
 

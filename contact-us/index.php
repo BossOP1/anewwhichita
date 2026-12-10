@@ -77,7 +77,7 @@ include __DIR__ . '/../includes/header.php';
             ['Address', '8080 E Central Ave, Suite 190, Wichita, KS 67206'],
             ['Phone / Fax', 'Call ' . $site['phone'] . ' · Fax ' . $site['fax']],
             ['Email', $site['email']],
-            ['Online Scheduling', 'HIPAA-secure SimplePractice or callback form below'],
+            ['Online Scheduling', 'HIPAA-secure SimplePractice online form'],
         ],
         'TL;DR · Contact & Directions'
     ); ?>
@@ -153,16 +153,25 @@ include __DIR__ . '/../includes/header.php';
 
     <?php
     $contact_faqs = [
-        ['How quickly can I get scheduled at ANew Wichita?', 'Submit a request through SimplePractice or our quick callback form below, or call ' . $site['phone'] . '. Our East Wichita front-desk team responds promptly to verify your insurance and match you with an available therapist or medication provider.'],
+        ['How quickly can I get scheduled at ANew Wichita?', 'Submit a request through our HIPAA-secure SimplePractice scheduling form or call ' . $site['phone'] . '. Our East Wichita front-desk team responds promptly to verify your insurance and match you with an available therapist or medication provider.'],
         ['How do doctors and therapists send a referral to ANew?', 'Medical providers and therapists can fax patient referrals (including ADHD assessment referrals) to ' . $site['fax'] . ' or call ' . $site['phone'] . ' with questions.'],
         ['Do I need to visit the Wichita office in person for every appointment?', 'No. While our clinic at 8080 E Central Ave, Suite 190 welcomes in-person visits, many therapists and medication providers also offer HIPAA-secure telehealth across Kansas.'],
     ];
     render_faq_section('Contact & Scheduling FAQs', 'reaching our Wichita office', $contact_faqs, $site, 'faq', 'bg-white');
     ?>
 
-    <section class="mx-auto max-w-site px-5 py-14 sm:px-8 lg:py-20" aria-label="Quick contact form">
-        <div class="mx-auto max-w-4xl">
-            <?php include __DIR__ . '/../includes/partials/quick-inquiry.php'; ?>
+    <section class="mx-auto max-w-site px-5 py-14 sm:px-8 lg:py-20" aria-labelledby="contact-cta-title">
+        <div class="rounded-4xl bg-prairie-deep p-8 text-cream-100 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
+            <div class="max-w-2xl">
+                <p class="eyebrow text-wheat">Start Care in Wichita &amp; Kansas</p>
+                <h2 id="contact-cta-title" class="mt-4 font-serif text-4xl font-light leading-tight text-white sm:text-5xl">Ready to schedule your <em class="italic text-wheat">first visit?</em></h2>
+                <p class="mt-4 text-[17px] leading-relaxed text-cream-100/85">Open our HIPAA-secure SimplePractice online form, log in to the Client Portal, or call our East Wichita front desk directly.</p>
+            </div>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+                <a href="<?= e($site['schedule_url']) ?>" target="_blank" rel="noopener" class="btn-light">Schedule an Appointment</a>
+                <a href="<?= e($site['phone_href']) ?>" class="btn-glass">Call <?= e($site['phone']) ?></a>
+                <a href="<?= e($site['portal_client']) ?>" target="_blank" rel="noopener" class="btn-glass">Client Portal</a>
+            </div>
         </div>
     </section>
 

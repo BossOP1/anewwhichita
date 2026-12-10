@@ -64,7 +64,7 @@ include __DIR__ . '/../includes/header.php';
             ['KanCare Plans', 'Healthy Blue, Sunflower Health Plan, UHC Community Plan'],
             ['Military / VA', 'TRICARE & TriWest Healthcare Alliance'],
             ['Self-Pay Options', 'Cash, Card, HSA, FSA, CareCredit & $30 intern rate'],
-            ['Verify Coverage', 'Call ' . $site['phone'] . ' or request a callback below'],
+            ['Verify Coverage', 'Call ' . $site['phone'] . ' or schedule online'],
         ],
         'TL;DR · Insurance & Rates'
     ); ?>

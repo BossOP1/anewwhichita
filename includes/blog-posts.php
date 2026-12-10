@@ -179,7 +179,7 @@ HTML,
 
 <h2>Why Choose ANew Wichita for TMS in Wichita?</h2>
 <p>Some clinics treat TMS as a standalone procedure disconnected from the rest of your mental health story. At ANew, our North Star is simple: <em>we exist because people matter.</em> When you explore TMS with us, you are supported by a full-service Wichita team—licensed therapists who know trauma, grief, couples, and family systems, Psychiatric Mental Health Nurse Practitioners who understand complex medication histories, and caring TMS coordinators like Hannah Dusenbery who walk with you through every step.</p>
-<p>Not sure whether you are a candidate? Take our quick <a href="/services/tms-therapy/#quiz">TMS self-check quiz</a>, call our office at <a href="tel:+13162603777">(316) 260-3777</a>, or <a href="#quick-inquiry">request a callback below</a> to speak with our Wichita team.</p>
+<p>Not sure whether you are a candidate? Take our quick <a href="/services/tms-therapy/#quiz">TMS self-check quiz</a>, call our office at <a href="tel:+13162603777">(316) 260-3777</a>, or <a href="https://anewwichita.clientsecure.me/contact-widget" target="_blank" rel="noopener">schedule a consultation online</a> to speak with our Wichita team.</p>
 
 <p class="note"><strong>In crisis or need immediate support?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline), call Sedgwick County COMCARE Crisis Services 24/7 at <a href="tel:+13166607500">316-660-7500</a>, or call <a href="tel:911">911</a>.</p>
 HTML,
@@ -292,7 +292,7 @@ HTML,
     <li>Remember: if you are booking an <a href="/adhd-assessment/">ADHD assessment</a>, ask your primary care doctor or current therapist to fax a referral to (316) 260-9382 or email info@anewwichita.com.</li>
 </ul>
 
-<p>Ready to take the next step? Call our friendly front office at <a href="tel:+13162603777">(316) 260-3777</a>, schedule directly through our <a href="https://anewwichita.clientsecure.me/contact-widget" target="_blank" rel="noopener">SimplePractice appointment form</a>, or submit the quick callback request below and we will match you with the right Wichita provider.</p>
+<p>Ready to take the next step? Call our friendly front office at <a href="tel:+13162603777">(316) 260-3777</a> or schedule directly through our <a href="https://anewwichita.clientsecure.me/contact-widget" target="_blank" rel="noopener">SimplePractice appointment form</a> and we will match you with the right Wichita provider.</p>
 
 <p class="note"><strong>In crisis?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline), call Sedgwick County COMCARE Crisis Services 24/7 at <a href="tel:+13166607500">316-660-7500</a>, or call <a href="tel:911">911</a>.</p>
 HTML,

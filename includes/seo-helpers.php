@@ -69,7 +69,7 @@ if (!function_exists('render_faq_section')) {
                     <p class="eyebrow reveal text-clay">Questions &amp; Answers</p>
                     <h2 id="<?= e($id) ?>-title" class="reveal mt-5 font-serif text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl"><?= e($title) ?></h2>
                     <p class="reveal mt-6 text-[16.5px] leading-relaxed text-ink-soft">
-                        Have questions about <?= e($topic) ?>? Call our Wichita office at <a href="<?= e($site['phone_href']) ?>" class="font-semibold text-ink underline underline-offset-4"><?= e($site['phone']) ?></a> or <a href="#quick-inquiry" class="font-semibold text-ink underline underline-offset-4">request a callback below</a>.
+                        Have questions about <?= e($topic) ?>? Call our Wichita office at <a href="<?= e($site['phone_href']) ?>" class="font-semibold text-ink underline underline-offset-4"><?= e($site['phone']) ?></a> or <a href="<?= e($site['schedule_url']) ?>" target="_blank" rel="noopener" class="font-semibold text-ink underline underline-offset-4">schedule an appointment online</a>.
                     </p>
                     <?php if ($cta): ?>
                         <a href="<?= e($cta[1]) ?>" class="reveal btn-ghost mt-6"><?= e($cta[0]) ?></a>

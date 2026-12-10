@@ -149,7 +149,7 @@ $specialties = [
         'steps_title'      => 'How to request a Christian counselor at ANew.',
         'steps_intro'      => 'Let us know your preferences when you reach out.',
         'steps'            => [
-            ['Share your preference', 'Mention in your SimplePractice inquiry, phone call, or callback form if you prefer faith-integrated counseling.'],
+            ['Share your preference', 'Mention in your SimplePractice inquiry or phone call if you prefer faith-integrated counseling.'],
             ['Match with a clinician', 'We pair you with a licensed therapist or intern whose training and faith perspective align with your goals.'],
             ['Set your comfort level', 'Tell your therapist how much—or how little—faith language you want included in sessions.'],
             ['Heal at your pace', 'Combine emotional tools, trauma healing, and spiritual encouragement in a judgment-free space.'],

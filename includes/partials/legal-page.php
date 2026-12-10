@@ -77,7 +77,7 @@
     $legal_faqs = [
         ['Who can I contact with questions about ' . $doc['title'] . '?', 'Contact ' . $legal['privacy_officer'] . ' at ANew Wichita by calling ' . $site['phone'] . ' or emailing ' . $legal['contact_email'] . ', or visit our East Wichita office at ' . $site['street'] . '.'],
         ['How do I securely share health information with ANew?', 'Always use our HIPAA-secure SimplePractice client portal or call our office rather than sending sensitive protected health information over unencrypted email or standard contact forms.'],
-        ['How do I request a Good Faith Estimate or schedule care?', 'Every self-pay or uninsured patient has the right to a Good Faith Estimate under the No Surprises Act. Schedule online via SimplePractice, call ' . $site['phone'] . ', or submit a callback request below.'],
+        ['How do I request a Good Faith Estimate or schedule care?', 'Every self-pay or uninsured patient has the right to a Good Faith Estimate under the No Surprises Act. Schedule online via SimplePractice or call ' . $site['phone'] . '.'],
     ];
     render_faq_section($doc['title'] . ' FAQs', $doc['title'], $legal_faqs, $site, 'faq', 'bg-white');
     ?>

@@ -88,7 +88,7 @@ include __DIR__ . '/../includes/header.php';
     $blog_index_faqs = [
         ['Are ANew Wichita blog articles written for patients in Wichita and Kansas?', 'Yes. While our mental health guides apply broadly, every article includes Kansas-specific guidance on local care options, KanCare and TRICARE insurance navigation, and in-person or telehealth services in Wichita and surrounding communities.'],
         ['Can reading a blog article replace a mental health evaluation?', 'No. Our articles are designed for education and helping you decide on your next step. Only a licensed therapist or psychiatric provider can evaluate your symptoms and recommend a personalized treatment plan.'],
-        ['How do I talk to an ANew clinician about a topic I read on the blog?', 'Click Schedule an Appointment, call ' . $site['phone'] . ', or submit the callback form below and mention the topic or treatment you were reading about (such as TMS Therapy, EMDR, or ADHD assessment).'],
+        ['How do I talk to an ANew clinician about a topic I read on the blog?', 'Click Schedule an Appointment to open our SimplePractice scheduling form or call ' . $site['phone'] . ' and mention the topic or treatment you were reading about (such as TMS Therapy, EMDR, or ADHD assessment).'],
     ];
     render_faq_section('Blog & Mental Health Education FAQs', 'our articles and taking the next step', $blog_index_faqs, $site, 'faq', 'bg-white');
     ?>

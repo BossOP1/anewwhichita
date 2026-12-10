@@ -66,7 +66,7 @@ $replace = ['%fax%' => e($site['fax']), '%email%' => '<a class="font-semibold te
             <a href="#help" class="tab-link">Treatment Options</a>
             <?php if ($providers): ?><a href="#providers" class="tab-link">Our Providers</a><?php endif; ?>
             <a href="#faq" class="tab-link">FAQs</a>
-            <a href="#quick-inquiry" class="tab-link">Request Callback</a>
+            <a href="<?= e($site['schedule_url']) ?>" target="_blank" rel="noopener" class="tab-link">Schedule Online</a>
         </div>
     </nav>
 

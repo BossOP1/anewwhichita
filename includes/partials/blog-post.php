@@ -26,7 +26,7 @@ $more      = array_slice(array_filter($blog_posts, fn ($k) => $k !== $slug, ARRA
                 </p>
                 <div class="reveal mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     <a href="<?= e($site['schedule_url']) ?>" target="_blank" rel="noopener" class="btn-primary">Schedule an Appointment</a>
-                    <a href="#quick-inquiry" class="btn-ghost">Ask a Wichita Clinician</a>
+                    <a href="<?= e($site['phone_href']) ?>" class="btn-ghost">Call <?= e($site['phone']) ?></a>
                 </div>
             </div>
         </header>
