@@ -141,8 +141,8 @@ $svc = [
             'type' => 'people', 'id' => 'tms-team', 'nav' => 'Your TMS team',
             'eyebrow' => 'Your TMS team',
             'title' => 'The people <em class="italic text-clay">behind your treatment.</em>',
-            'intro' => 'Our psychiatric nurse practitioners oversee TMS at ANew, alongside our trained TMS technician.',
-            'slugs' => ['ashley-ludlum', 'irene-keny', 'hannah-dusenbery'],
+            'intro' => 'Your TMS care at ANew brings together family physician Dr. Rich Johnson, our psychiatric nurse practitioners and our trained TMS technician.',
+            'slugs' => ['rich-johnson', 'ashley-ludlum', 'irene-keny', 'hannah-dusenbery'],
         ],
         [
             'type' => 'videos', 'id' => 'videos', 'topic' => 'tms',

@@ -124,6 +124,20 @@ $services = [
  * bio; `conditions` connects people to the condition pathways below.
  */
 $team = [
+    'rich-johnson' => [
+        // TODO: confirm insurance panels and visit format with ANew.
+        'insurance' => [], 'insurance_soon' => [],
+        'name' => 'Rich Johnson', 'creds' => 'MD', 'lane' => 'physician',
+        'role' => 'Family Physician', 'format' => '',
+        'photo' => 'rich-johnson.jpg', 'pos' => '50% 30%',
+        'focus' => ['TMS therapy', 'Whole-person care', '23 years in family medicine'],
+        'conditions' => [],
+        'bio' => implode("\n\n", [
+            'I am a family physician and the owner of Family Physicians of Kansas in Andover. I earned my medical degree at the University of Kansas School of Medicine and completed my residency at Wesley Family Medicine in Wichita, where I then served on the teaching faculty. I have been in private practice for 23 years. I’m blessed to work alongside a great group of providers who believe in spending time with patients, getting to know them over the years, and caring for the whole person throughout their health journey.',
+            'Working in primary care, we have seen how much mental health challenges affect our patients’ lives, and we try to meet those needs with a comprehensive approach. I’m excited to be part of the ANew team as it brings new mental health therapies to Wichita, and I look forward to helping patients overcome these challenges in meaningful ways.',
+            'My wife, Wendy, is a midwife and a great encourager of moms-to-be and young families (and of me!). We have four young adult children and a son-in-law, all still in college or medical school. We also have a mini labradoodle, Cooper, who is the best dog ever. Most importantly, we are followers of Christ and are active in our church, Central Christian Church in Wichita.',
+        ]),
+    ],
     'ashley-ludlum' => [
         'insurance' => ['aetna', 'bcbs', 'tricare', 'united'], 'insurance_soon' => [],
         'name' => 'Ashley Ludlum', 'creds' => 'APRN, PMHNP-BC', 'lane' => 'medication',
