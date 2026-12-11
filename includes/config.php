@@ -127,7 +127,7 @@ $team = [
     'rich-johnson' => [
         // TODO: confirm insurance panels and visit format with ANew.
         'insurance' => [], 'insurance_soon' => [],
-        'name' => 'Rich Johnson', 'creds' => 'MD', 'lane' => 'physician',
+        'name' => 'Rich Johnson', 'creds' => 'MD', 'lane' => 'physician', // not listed on /meet-our-team/ (no 'physician' group there); shown on the TMS page
         'role' => 'Family Physician', 'format' => '',
         'photo' => 'rich-johnson.jpg', 'pos' => '50% 30%',
         'focus' => ['TMS therapy', 'Whole-person care', '23 years in family medicine'],

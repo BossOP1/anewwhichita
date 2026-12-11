@@ -162,7 +162,7 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Wichita, 
         'name' => $p['name'], 'creds' => $p['creds'], 'role' => $p['role'], 'lane' => $p['lane'],
         'format' => $p['format'], 'photo' => '/assets/images/team/' . $p['photo'], 'pos' => $p['pos'],
         'focus' => $p['focus'], 'conditions' => $p['conditions'], 'bio' => $p['bio'],
-        'bioUrl' => '/meet-our-team/#' . $slug,
+        'bioUrl' => $p['lane'] === 'physician' ? '' : '/meet-our-team/#' . $slug, // physician isn't listed on the team page
         'insurance' => array_map(fn ($k) => $plans[$k]['name'] . ($plans[$k]['note'] ? ' (' . $plans[$k]['note'] . ')' : ''), $p['insurance'] ?? []),
         'selfPay' => $p['self_pay'] ?? '',
         'insuranceSoon' => array_map(fn ($k) => $plans[$k]['name'] . ($plans[$k]['note'] ? ' (' . $plans[$k]['note'] . ')' : ''), $p['insurance_soon'] ?? []),

@@ -141,7 +141,7 @@ $svc = [
             'type' => 'people', 'id' => 'tms-team', 'nav' => 'Your TMS team',
             'eyebrow' => 'Your TMS team',
             'title' => 'The people <em class="italic text-clay">behind your treatment.</em>',
-            'slugs' => ['rich-johnson', 'ashley-ludlum', 'irene-keny', 'hannah-dusenbery'],
+            'slugs' => ['ashley-ludlum', 'rich-johnson', 'irene-keny', 'hannah-dusenbery'],
         ],
         [
             'type' => 'videos', 'id' => 'videos', 'topic' => 'tms',

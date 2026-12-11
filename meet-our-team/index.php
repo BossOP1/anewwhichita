@@ -2,12 +2,11 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Meet Our Team | Therapists & Psychiatric Providers in Wichita, KS | ANew';
-$page_description = 'Meet the ANew Wichita team in Wichita, Kansas — licensed therapists, a family physician, psychiatric nurse practitioners, counselor interns and the front office staff who’ll welcome you.';
+$page_description = 'Meet the ANew Wichita team in Wichita, Kansas — licensed therapists, psychiatric nurse practitioners, counselor interns and the front office staff who’ll welcome you.';
 $canonical_path   = '/meet-our-team/';
 $current_page     = 'team';
 
 $groups = [
-    'physician'  => ['Physician', 'A family physician bringing a whole-person, primary care perspective to ANew and its new treatments, including TMS.'],
     'medication' => ['Medication Management', 'Psychiatric evaluation and ongoing medication care, coordinated with your therapist.'],
     'therapist'  => ['Therapists', 'Licensed therapists for individuals, couples, families, teens and children.'],
     'intern'     => ['Counselor Interns', 'Our graduate-level counseling interns work under the supervision of licensed clinicians. Contact our office to learn more about availability and rates.'],
@@ -44,7 +43,7 @@ include __DIR__ . '/../includes/header.php';
 
     <?php render_tldr_box(
         'Meet ANew’s Therapists, Psychiatric Nurse Practitioners & Support Team in Wichita',
-        'ANew Wichita brings together family physician Dr. Rich Johnson, MD, 2 Psychiatric Mental Health Nurse Practitioners (Ashley Ludlum, APRN, PMHNP-BC and Irene Keny, APRN, PMHNP-BC), 10 licensed therapists (LCMFT, LSCSW, LMFT, LPC), 2 master’s-level counselor interns ($30/session self-pay), and dedicated front-office and TMS care coordinators at our East Wichita clinic and across Kansas via telehealth.',
+        'ANew Wichita brings together 2 Psychiatric Mental Health Nurse Practitioners (Ashley Ludlum, APRN, PMHNP-BC and Irene Keny, APRN, PMHNP-BC), 10 licensed therapists (LCMFT, LSCSW, LMFT, LPC), 2 master’s-level counselor interns ($30/session self-pay), and dedicated front-office and TMS care coordinators at our East Wichita clinic and across Kansas via telehealth.',
         [
             ['Medication Providers', '2 PMHNP-BCs (children, teens & adults)'],
             ['Licensed Therapists', '10 clinicians across CBT, EMDR, Gottman & Play Therapy'],
@@ -161,7 +160,7 @@ render_schema_graph([
             'jobTitle'   => trim($p['role'] . ($p['creds'] ? ' (' . $p['creds'] . ')' : '')),
             'image'      => $site['url'] . '/assets/images/team/' . $p['photo'],
             'knowsAbout' => $p['focus'] ?: null,
-        ]), $team)),
+        ]), array_filter($team, fn ($p) => isset($groups[$p['lane']])))),
     ],
     faq_schema_node($team_faqs),
     breadcrumb_schema_node([['Home', '/'], ['Our Team', $canonical_path]], $site['url']),

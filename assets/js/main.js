@@ -354,7 +354,7 @@
         $('[data-pd-schedule]', dialog).classList.toggle('hidden', p.lane === 'office');
         const bioLink = $('[data-pd-bio-link]', dialog);
         bioLink.href = p.bioUrl;
-        bioLink.classList.toggle('hidden', location.pathname.startsWith('/meet-our-team'));
+        bioLink.classList.toggle('hidden', !p.bioUrl || location.pathname.startsWith('/meet-our-team'));
         const ins = [...p.insurance, ...p.insuranceSoon.map((n) => `${n} (coming soon)`)];
         $('[data-pd-insurance-title]', dialog).textContent = !ins.length && p.selfPay ? 'Rates' : 'Insurance accepted';
         $('[data-pd-insurance]', dialog).textContent = ins.length ? ins.join(' · ')
