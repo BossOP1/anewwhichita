@@ -128,6 +128,7 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Wichita, 
             </ul>
         </nav>
 
+<div class="tmslist-badge" style="display:flex;justify-content:center;padding:24px 0 0"><a href="https://tmslist.com/clinic/anew-mental-health-wichita-ks/" title="ANew Mental Health on TMS List" style="display:inline-block;line-height:0"><img src="https://tmslist.com/badge/anew-mental-health-wichita-ks.svg?theme=dark&amp;layout=pill" width="180" height="40" alt="ANew Mental Health is listed on TMS List" loading="lazy" style="border:0;max-width:100%;height:auto"></a></div>
         <div class="mt-8 flex flex-col gap-6 text-xs text-cream-200/70 lg:flex-row lg:justify-between">
             <p class="max-w-3xl leading-relaxed">ANew offers email and text messaging to make communication easier and more accessible. Please note that email and text messaging are not secure, and we cannot guarantee the privacy of these communications. If you receive a text from ANew, you may decline or opt out of text communication at any time.</p>
             <p class="shrink-0">© <?= date('Y') ?> ANew Wichita · <?= e($site['street']) ?>, <?= e($site['city']) ?>, <?= e($site['region']) ?> <?= e($site['postal']) ?></p>
