@@ -115,8 +115,8 @@ $specialties = [
 
     'christian-counseling-wichita-ks' => [
         'short_name'       => 'Christian Counseling',
-        'page_title'       => 'Christian Counseling in Wichita, KS | Faith-Integrated Therapy | ANew',
-        'page_description' => 'Christian counseling in Wichita, KS with licensed therapists who integrate faith, grace, and clinical excellence—upon your request. Also supporting church hurt recovery.',
+        'page_title'       => 'Christian Counseling in Wichita, KS | ANew',
+        'page_description' => 'Christian counseling in Wichita, KS with licensed therapists who bring faith into sessions when you ask for it, including after church hurt.',
         'eyebrow'          => 'Faith-integrated therapy · Wichita, KS',
         'h1'               => 'Clinical excellence, <em class="italic text-clay">grounded in grace.</em>',
         'intro'            => 'For Wichita clients who want their Christian faith honored in the counseling room, ANew offers licensed therapists who thoughtfully integrate spiritual values with evidence-based clinical care—only when you desire it.',
@@ -168,7 +168,7 @@ $specialties = [
 
     'telehealth-therapy-kansas' => [
         'short_name'       => 'Kansas Telehealth',
-        'page_title'       => 'Online Telehealth Therapy & Psychiatry Across Kansas | ANew Wichita',
+        'page_title'       => 'Online Therapy & Psychiatry Across Kansas | ANew',
         'page_description' => 'HIPAA-secure online telehealth therapy and psychiatric medication management anywhere in Kansas. Connect with ANew Wichita clinicians from home.',
         'eyebrow'          => 'Online care across Kansas',
         'h1'               => 'Wichita-based care, <em class="italic text-clay">wherever you are in Kansas.</em>',
@@ -221,8 +221,8 @@ $specialties = [
 
     'veterans-military-mental-health-wichita-ks' => [
         'short_name'       => 'Veterans & Military',
-        'page_title'       => 'Veterans & Military Family Mental Health in Wichita, KS | TRICARE | ANew',
-        'page_description' => 'Mental health care for veterans, active-duty service members near McConnell AFB, and military families in Wichita, KS. TRICARE & TriWest accepted; veteran clinicians on staff.',
+        'page_title'       => 'Veterans & Military Family Therapy, Wichita, KS | ANew',
+        'page_description' => 'Mental health care for veterans, service members near McConnell AFB and military families in Wichita, KS. TRICARE and TriWest accepted.',
         'eyebrow'          => 'Military, veterans & TRICARE · Wichita, KS',
         'h1'               => 'Care from clinicians who <em class="italic text-clay">understand military life.</em>',
         'intro'            => 'Located minutes from McConnell Air Force Base in East Wichita, ANew Wichita proudly serves active-duty service members, Guard and Reserve personnel, veterans, and military spouses and children—with TRICARE and TriWest accepted.',
@@ -275,7 +275,7 @@ $specialties = [
     'postpartum-womens-mental-health-wichita-ks' => [
         'short_name'       => 'Women & Perinatal',
         'page_title'       => 'Postpartum & Women’s Mental Health Care in Wichita, KS | ANew',
-        'page_description' => 'Specialized pregnancy, postpartum depression, postpartum anxiety, infertility, and infant loss care in Wichita, KS. Led by OB-experienced PMHNP Ashley Ludlum & Sierra Fair.',
+        'page_description' => 'Care for pregnancy, postpartum depression and anxiety, infertility and infant loss in Wichita, KS, with therapists and medication providers.',
         'eyebrow'          => 'Women’s & perinatal mental health · Wichita, KS',
         'h1'               => 'Compassionate care through <em class="italic text-clay">pregnancy, postpartum, and loss.</em>',
         'intro'            => 'Motherhood and reproductive seasons bring joy—and sometimes overwhelming anxiety, intrusive thoughts, depression, infertility grief, or loss. Our Wichita clinicians bring specialized OB/GYN and perinatal experience so you never feel judged.',
@@ -327,7 +327,7 @@ $specialties = [
 
     'teen-adolescent-therapy-wichita-ks' => [
         'short_name'       => 'Teen & Adolescent Care',
-        'page_title'       => 'Teen & Adolescent Therapy in Wichita, KS | Counseling, ADHD & TMS | ANew',
+        'page_title'       => 'Teen & Adolescent Therapy in Wichita, KS | ANew',
         'page_description' => 'Counseling, psychiatric medication management, ADHD testing, and FDA-cleared TMS (ages 15+) for teens and adolescents in Wichita, KS at ANew Wichita.',
         'eyebrow'          => 'Adolescent & teen mental health · Wichita, KS',
         'h1'               => 'Helping Wichita teens feel <em class="italic text-clay">heard, steady, and capable.</em>',
@@ -380,8 +380,8 @@ $specialties = [
 
     'cbt-therapy-wichita-ks' => [
         'short_name'       => 'CBT & Evidence-Based Therapy',
-        'page_title'       => 'Cognitive Behavioral Therapy (CBT) in Wichita, KS | ANew Wichita',
-        'page_description' => 'Evidence-based Cognitive Behavioral Therapy (CBT), solution-focused counseling, and emotional regulation in Wichita, KS for anxiety, depression, OCD, and stress.',
+        'page_title'       => 'Cognitive Behavioral Therapy (CBT), Wichita, KS | ANew',
+        'page_description' => 'Cognitive behavioral therapy (CBT) in Wichita, KS for anxiety, depression, OCD and stress. What sessions involve and who you would see.',
         'eyebrow'          => 'Evidence-based psychotherapy · Wichita, KS',
         'h1'               => 'Change the thought loops <em class="italic text-clay">keeping you stuck.</em>',
         'intro'            => 'Cognitive Behavioral Therapy (CBT) helps you spot unhelpful thought patterns, quiet physical anxiety responses, and take realistic steps forward—delivered by warm Wichita therapists who never reduce you to a worksheet.',
@@ -433,7 +433,7 @@ $specialties = [
 
     'treatment-resistant-depression-wichita-ks' => [
         'short_name'       => 'Treatment-Resistant Depression',
-        'page_title'       => 'Treatment-Resistant Depression Care & TMS in Wichita, KS | ANew',
+        'page_title'       => 'Treatment-Resistant Depression & TMS, Wichita | ANew',
         'page_description' => 'When antidepressants haven’t lifted depression, ANew Wichita offers Magstim Horizon 3.0 TMS therapy, advanced PMHNP medication care, and coordinated therapy.',
         'eyebrow'          => 'Advanced depression care · Wichita, KS',
         'h1'               => 'When medication hasn’t worked, <em class="italic text-clay">there is still hope.</em>',
@@ -486,7 +486,7 @@ $specialties = [
 
     'kancare-therapist-wichita-ks' => [
         'short_name'       => 'KanCare & Medicaid Care',
-        'page_title'       => 'KanCare Therapists & Mental Health Providers in Wichita, KS | ANew',
+        'page_title'       => 'KanCare Therapists & Providers in Wichita, KS | ANew',
         'page_description' => 'Find Wichita therapists in-network with KanCare (Healthy Blue, Sunflower Health Plan, UnitedHealthcare Community Plan) at ANew Wichita.',
         'eyebrow'          => 'KanCare & Medicaid · Wichita, KS',
         'h1'               => 'Quality mental health care <em class="italic text-clay">for KanCare members.</em>',

@@ -8,8 +8,8 @@ $locations = [
     'east-wichita-mental-health' => [
         'area_name'        => 'East Wichita',
         'zip_codes'        => '67206, 67207, 67208, 67226, 67228, 67230',
-        'page_title'       => 'East Wichita Mental Health Clinic | Therapy, Meds & TMS at 8080 E Central | ANew',
-        'page_description' => 'ANew Wichita’s flagship East Wichita office at 8080 E Central Ave, Suite 190 offers talk therapy, medication management, ADHD testing, EMDR, play therapy, and TMS.',
+        'page_title'       => 'East Wichita Mental Health Clinic | Therapy & TMS | ANew',
+        'page_description' => 'Our East Wichita office at 8080 E Central Ave, Suite 190 offers talk therapy, medication management, ADHD testing, EMDR, play therapy and TMS.',
         'eyebrow'          => '8080 E Central Ave, Suite 190 · East Wichita',
         'h1'               => 'Mental health care <em class="italic text-clay">right in East Wichita.</em>',
         'intro'            => 'Situated along East Central Avenue near Rock Road—bordered by trees and calm natural light—ANew Wichita is East Wichita’s home-like clinic for therapy, psychiatric medication care, ADHD assessments, and TMS.',
@@ -44,8 +44,8 @@ $locations = [
     'west-wichita-mental-health' => [
         'area_name'        => 'West Wichita',
         'zip_codes'        => '67205, 67209, 67212, 67235',
-        'page_title'       => 'West Wichita Mental Health Therapy & Psychiatry | In-Person & Telehealth | ANew',
-        'page_description' => 'Mental health therapy, medication management, EMDR, play therapy, and TMS serving West Wichita (67205, 67209, 67212, 67235) via quick US-54/K-96 access or telehealth.',
+        'page_title'       => 'West Wichita Therapy & Psychiatry | ANew',
+        'page_description' => 'Therapy, medication management, EMDR, play therapy and TMS for West Wichita, a short drive on US-54 or K-96, or by Kansas telehealth.',
         'eyebrow'          => 'Serving West Wichita · 67205, 67209, 67212, 67235',
         'h1'               => 'Trusted care for <em class="italic text-clay">West Wichita families.</em>',
         'intro'            => 'Whether you prefer a straight drive east on Kellogg/US-54 or K-96 to our calm office—or HIPAA-secure video sessions from your West Wichita home—ANew connects you with coordinated therapy and psychiatric care.',
@@ -80,7 +80,7 @@ $locations = [
     'college-hill-eastborough-wichita-mental-health' => [
         'area_name'        => 'College Hill & Eastborough',
         'zip_codes'        => '67206, 67208, 67218',
-        'page_title'       => 'Therapy & Psychiatry Near College Hill & Eastborough, Wichita | ANew',
+        'page_title'       => 'Therapy Near College Hill & Eastborough, Wichita | ANew',
         'page_description' => 'Counseling, couples therapy, medication management, EMDR, and TMS just 5–10 minutes east of College Hill and Eastborough on Central Ave in Wichita, KS.',
         'eyebrow'          => 'Near College Hill & Eastborough · 67208, 67206',
         'h1'               => 'Just minutes east down <em class="italic text-clay">Central Avenue.</em>',
@@ -115,7 +115,7 @@ $locations = [
     'andover-ks-mental-health' => [
         'area_name'        => 'Andover, KS',
         'zip_codes'        => '67002',
-        'page_title'       => 'Mental Health Therapy, Medication & TMS Near Andover, KS | ANew Wichita',
+        'page_title'       => 'Therapy, Medication & TMS Near Andover, KS | ANew',
         'page_description' => 'Counseling, child play therapy, teen therapy, medication management, ADHD testing & TMS minutes west of Andover, KS at ANew Wichita (8080 E Central Ave).',
         'eyebrow'          => 'Serving Andover & Western Butler County · 67002',
         'h1'               => 'Compassionate care just <em class="italic text-clay">minutes from Andover.</em>',
@@ -151,7 +151,7 @@ $locations = [
     'derby-ks-mental-health' => [
         'area_name'        => 'Derby, KS',
         'zip_codes'        => '67037',
-        'page_title'       => 'Counseling, Psychiatry & TRICARE Mental Health Near Derby, KS | ANew',
+        'page_title'       => 'Counseling & Psychiatry Near Derby, KS | TRICARE | ANew',
         'page_description' => 'Therapy, EMDR, TRICARE-friendly military care, medication management & TMS serving Derby, KS (67037) in East Wichita and via Kansas telehealth.',
         'eyebrow'          => 'Serving Derby & South Sedgwick County · 67037',
         'h1'               => 'Whole-person support for <em class="italic text-clay">Derby &amp; McConnell families.</em>',
@@ -186,8 +186,8 @@ $locations = [
     'maize-goddard-ks-mental-health' => [
         'area_name'        => 'Maize & Goddard',
         'zip_codes'        => '67101, 67052',
-        'page_title'       => 'Mental Health Counseling & ADHD Care for Maize & Goddard, KS | ANew',
-        'page_description' => 'Therapy, teen counseling, play therapy, T.O.V.A. ADHD testing, and medication management serving Maize (67101) & Goddard (67052) via K-96/US-54 or Kansas telehealth.',
+        'page_title'       => 'Counseling & ADHD Care for Maize & Goddard, KS | ANew',
+        'page_description' => 'Therapy, teen counseling, play therapy, ADHD testing and medication management for Maize and Goddard, by K-96 and US-54 or Kansas telehealth.',
         'eyebrow'          => 'Serving Maize & Goddard · 67101, 67052',
         'h1'               => 'Thoughtful mental health care for <em class="italic text-clay">Maize &amp; Goddard.</em>',
         'intro'            => 'Families in Maize and Goddard deserve responsive, collaborative care for kids, teens, couples, and adults—accessible online from home or via a quick trip east on K-96 or US-54 to our Wichita office.',
@@ -221,7 +221,7 @@ $locations = [
     'bel-aire-kechi-ks-mental-health' => [
         'area_name'        => 'Bel Aire & Kechi',
         'zip_codes'        => '67220, 67226, 67067',
-        'page_title'       => 'Mental Health Therapy & Psychiatry Near Bel Aire & Kechi, KS | ANew',
+        'page_title'       => 'Therapy & Psychiatry Near Bel Aire & Kechi, KS | ANew',
         'page_description' => 'Counseling, EMDR, couples therapy, medication management & TMS just 8–12 minutes south of Bel Aire & Kechi, KS at ANew Wichita in East Wichita.',
         'eyebrow'          => 'Serving Bel Aire & Kechi · 67220, 67226, 67067',
         'h1'               => 'Calm, connected care near <em class="italic text-clay">Bel Aire &amp; Kechi.</em>',
@@ -256,7 +256,7 @@ $locations = [
     'valley-center-park-city-ks-mental-health' => [
         'area_name'        => 'Valley Center, Park City & Newton',
         'zip_codes'        => '67147, 67219, 67114',
-        'page_title'       => 'Therapy & Psychiatry Near Valley Center, Park City & Newton, KS | ANew',
+        'page_title'       => 'Therapy Near Valley Center, Park City & Newton, KS | ANew',
         'page_description' => 'Mental health counseling, medication management, EMDR, ADHD testing & TMS serving Valley Center, Park City, and Newton via I-135/K-96 and Kansas telehealth.',
         'eyebrow'          => 'North Sedgwick & Harvey County · Valley Center, Park City & Newton',
         'h1'               => 'Accessible care for <em class="italic text-clay">Valley Center, Park City &amp; Newton.</em>',
@@ -291,7 +291,7 @@ $locations = [
     'augusta-rose-hill-el-dorado-ks-mental-health' => [
         'area_name'        => 'Augusta, Rose Hill & El Dorado',
         'zip_codes'        => '67010, 67133, 67042',
-        'page_title'       => 'Mental Health Care for Augusta, Rose Hill & El Dorado, KS | ANew Wichita',
+        'page_title'       => 'Therapy for Augusta, Rose Hill & El Dorado, KS | ANew',
         'page_description' => 'Counseling, EMDR, medication management, ADHD testing & TMS serving Augusta, Rose Hill, and El Dorado in Butler County via US-54/Kellogg or Kansas telehealth.',
         'eyebrow'          => 'Serving Butler County · Augusta, Rose Hill & El Dorado',
         'h1'               => 'Comprehensive mental health care for <em class="italic text-clay">Butler County.</em>',

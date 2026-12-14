@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Play Therapy for Children in Wichita, KS | ANew';
-$page_description = 'Play therapy in Wichita, Kansas helps children work through big feelings, worries, grief and change in the way they communicate best — through play — with parents involved every step.';
+$page_description = 'Play therapy in Wichita, Kansas helps children work through big feelings, worries, grief and change, with parents involved at every step.';
 $canonical_path   = '/play-therapy/';
 $current_page     = 'services';
 $og_image         = '/assets/images/people/play.jpg';

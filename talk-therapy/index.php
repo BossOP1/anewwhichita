@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Talk Therapy in Wichita, KS | Individual, Couples & Family Counseling | ANew';
-$page_description = 'Individual, couples and family therapy in Wichita, Kansas. ANew’s licensed therapists help with anxiety, depression, trauma, grief, relationships and more — in person or by telehealth.';
+$page_title       = 'Talk Therapy & Counseling in Wichita, KS | ANew';
+$page_description = 'Individual, couples and family therapy in Wichita, Kansas, in person or by telehealth, for anxiety, depression, trauma, grief and relationships.';
 $canonical_path   = '/talk-therapy/';
 $current_page     = 'services';
 $og_image         = '/assets/images/office/therapy-session.jpg';

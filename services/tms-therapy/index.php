@@ -11,7 +11,7 @@ require __DIR__ . '/../../includes/config.php';
  */
 
 $page_title       = 'TMS Therapy in Wichita, KS | Treatment for Depression | ANew';
-$page_description = 'Now offering TMS therapy in Wichita, Kansas. ANew uses FDA-cleared Magstim TMS — a non-invasive, medication-free treatment for depression that hasn’t improved enough with medication.';
+$page_description = 'TMS therapy in Wichita, Kansas with FDA-cleared Magstim equipment: a non-invasive option for depression that medication has not helped enough.';
 $canonical_path   = '/services/tms-therapy/';
 $current_page     = 'services';
 $og_image         = '/assets/images/people/prairie-walk.jpg';

@@ -8,8 +8,8 @@ require_once __DIR__ . '/icons.php';
 $c = $conditions[$slug];
 /* Condition name for mid-sentence use: lowercase, but acronyms stay capitalized (“trauma & PTSD”). */
 $c_lower = str_replace(['adhd', 'ocd', 'ptsd'], ['ADHD', 'OCD', 'PTSD'], mb_strtolower($c['name']));
-$page_title       = $c['name'] . ' Treatment & Therapy in Wichita, KS | ANew Wichita';
-$page_description = $c['name'] . ' care in Wichita, Kansas. Learn the signs, how ANew’s therapists and medication providers can help, and who on our team specializes in ' . $c_lower . '.';
+$page_title       = $c['name'] . ' Treatment in Wichita, KS | ANew';
+$page_description = $c['name'] . ' care in Wichita, Kansas. Learn the signs, how our therapists and medication providers can help, and who to see.';
 $canonical_path   = '/conditions/' . $slug . '/';
 $current_page     = 'conditions';
 $og_image         = $c['image'];

@@ -2,8 +2,8 @@
 require __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/icons.php';
 
-$page_title       = 'Conditions We Treat | Anxiety, Depression, ADHD, Trauma & More | ANew Wichita';
-$page_description = 'ANew Wichita (Wichita, Kansas) treats anxiety, depression, ADHD, trauma, grief, bipolar disorder, OCD, stress, addiction and more — for children, teens and adults.';
+$page_title       = 'Mental Health Conditions We Treat | ANew Wichita';
+$page_description = 'Care for anxiety, depression, ADHD, trauma, grief, bipolar disorder, OCD, addiction and more, for children, teens and adults in Wichita, Kansas.';
 $canonical_path   = '/conditions/';
 $current_page     = 'conditions';
 

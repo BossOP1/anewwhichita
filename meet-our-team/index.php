@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Meet Our Team | Therapists & Psychiatric Providers in Wichita, KS | ANew';
-$page_description = 'Meet the ANew Wichita team in Wichita, Kansas — licensed therapists, psychiatric nurse practitioners, counselor interns and the front office staff who’ll welcome you.';
+$page_title       = 'Our Therapists & Providers in Wichita, KS | ANew';
+$page_description = 'Meet the ANew team in Wichita, Kansas: licensed therapists, psychiatric nurse practitioners, counselor interns and front office staff.';
 $canonical_path   = '/meet-our-team/';
 $current_page     = 'team';
 

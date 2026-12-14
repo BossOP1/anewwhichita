@@ -10,6 +10,8 @@
 $blog_posts = [
 
     'stress-or-anxiety-how-to-tell-the-difference' => [
+
+        'seo_description' => 'Stress usually eases when the pressure does. Anxiety can stay. How to tell them apart, and when it is worth talking to someone.',
         'title'        => 'Stress or Anxiety? How to Tell the Difference',
         'excerpt'      => 'Everyone feels stressed sometimes. But when worry sticks around after the pressure is gone, it may be anxiety. Here’s how to tell the two apart, and when it’s worth talking to someone in Wichita.',
         'date'         => '2026-12-09',
@@ -72,6 +74,10 @@ HTML,
     ],
 
     'tms-therapy-vs-antidepressants-wichita-guide' => [
+
+        'seo_title' => 'TMS vs. Antidepressants: A Wichita Guide | ANew',
+
+        'seo_description' => 'How TMS and antidepressants differ: what each involves, common side effects, time commitment, and questions to ask your provider.',
         'title'        => 'TMS Therapy vs. Antidepressants: How to Know When It’s Time for a New Option in Wichita',
         'excerpt'      => 'Tried two or more antidepressants without lasting relief—or tired of medication side effects? Learn how FDA-cleared Magstim TMS therapy compares to antidepressants in Wichita, KS.',
         'date'         => '2026-12-07',
@@ -186,6 +192,10 @@ HTML,
     ],
 
     'how-to-find-therapist-or-psychiatrist-wichita-kancare-guide' => [
+
+        'seo_title' => 'How to Find a Therapist in Wichita: KanCare Guide | ANew',
+
+        'seo_description' => 'How to find a therapist or psychiatric provider in Wichita, what KanCare covers, and what to ask before you book a first appointment.',
         'title'        => 'How to Find the Right Therapist or Medication Provider in Wichita (Including KanCare & Insurance Tips)',
         'excerpt'      => 'Confused by credentials like LCMFT, LSCSW, LPC, and PMHNP—or wondering which Wichita mental health clinics take KanCare, BCBS, or TRICARE? Here is your step-by-step guide.',
         'date'         => '2026-12-03',

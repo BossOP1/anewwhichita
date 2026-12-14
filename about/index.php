@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'About ANew Wichita | Our Story & Mission | Wichita, KS';
-$page_description = 'ANew is a family-run, multidisciplinary mental health practice in Wichita, Kansas. Meet the people behind ANew, our mission, and the values that guide our care.';
+$page_description = 'ANew is a family-run mental health practice in Wichita, Kansas. Meet the people behind it, our mission, and the values that guide our care.';
 $canonical_path   = '/about/';
 $current_page     = 'about';
 

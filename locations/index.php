@@ -3,7 +3,7 @@ require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/locations-content.php';
 
 $page_title       = 'Wichita & South Central Kansas Service Areas | ANew Wichita';
-$page_description = 'ANew Wichita serves East & West Wichita, College Hill, Andover, Derby, Maize, Goddard, Bel Aire, Kechi, Valley Center, Augusta, El Dorado, and statewide Kansas via telehealth.';
+$page_description = 'ANew Wichita serves East and West Wichita, Andover, Derby, Maize, Goddard, Bel Aire, Valley Center, Augusta, El Dorado and all of Kansas online.';
 $canonical_path   = '/locations/';
 $current_page     = 'contact';
 $og_image         = '/assets/images/office/reception.jpg';

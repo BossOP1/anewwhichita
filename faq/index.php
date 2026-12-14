@@ -3,7 +3,7 @@ require __DIR__ . '/../includes/config.php';
 require __DIR__ . '/../includes/faqs.php';
 
 $page_title       = 'Frequently Asked Questions | ANew Wichita';
-$page_description = 'Answers to common questions about getting started at ANew Wichita (Wichita, Kansas): insurance and KanCare, telehealth, therapy, medication management, ADHD assessment and TMS.';
+$page_description = 'Common questions about getting started at ANew Wichita: insurance and KanCare, telehealth, therapy, medication, ADHD assessment and TMS.';
 $canonical_path   = '/faq/';
 $current_page     = 'resources';
 

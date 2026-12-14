@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Contact ANew Wichita | 8080 E Central Ave, Wichita, KS';
-$page_description = 'Contact ANew Wichita (Wichita, Kansas). Schedule an appointment, call (316) 260-3777, find directions to 8080 E Central Ave, Suite 190, or reach our client portals.';
+$page_description = 'Schedule an appointment, call (316) 260-3777, get directions to 8080 E Central Ave, Suite 190, Wichita, or open the client portal.';
 $canonical_path   = '/contact-us/';
 $current_page     = 'contact';
 $og_image         = '/assets/images/office/front-desk.jpg';

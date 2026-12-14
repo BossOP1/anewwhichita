@@ -2,7 +2,7 @@
 require __DIR__ . '/../includes/config.php';
 
 $page_title       = 'Mental Health Careers in Wichita, KS | Join the ANew Team';
-$page_description = 'Therapist, intern, PMHNP and medication provider careers at ANew Wichita (Wichita, Kansas) — a collaborative, growth-oriented practice built on whole-person care.';
+$page_description = 'Therapist, intern, PMHNP and medication provider careers at ANew Wichita, a collaborative mental health practice in Wichita, Kansas.';
 $canonical_path   = '/mental-health-careers-wichita-ks/';
 $current_page     = 'careers';
 $og_image         = '/assets/images/office/front-desk.jpg';

@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'ADHD Assessment in Wichita, KS | T.O.V.A. Testing for Children & Adults | ANew';
-$page_description = 'ADHD assessment for children, teens and adults in Wichita, Kansas, using the T.O.V.A. objective attention test. Learn the signs, the process, and how to prepare.';
+$page_title       = 'ADHD Assessment in Wichita, KS | T.O.V.A. Testing | ANew';
+$page_description = 'ADHD assessment for children, teens and adults in Wichita, Kansas, with the T.O.V.A. attention test. The signs, the process, and how to prepare.';
 $canonical_path   = '/adhd-assessment/';
 $current_page     = 'services';
 $og_image         = '/assets/images/people/adhd.jpg';

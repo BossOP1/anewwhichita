@@ -1,9 +1,9 @@
 <?php
 /** @var array $site @var array $services */
 require_once __DIR__ . '/seo-helpers.php';
-$page_title       = $page_title ?? $site['name'] . ' | Therapy, Medication Management & TMS in Wichita, KS';
+$page_title       = $page_title ?? $site['name'] . ' | Therapy, Medication & TMS in Wichita, KS';
 $resource_links   = [['/insurance/', 'Insurance & payment'], ['/kancare-therapist-wichita-ks/', 'KanCare & Medicaid'], ['/locations/', 'Wichita & KS locations'], ['/faq/', 'FAQ'], ['/blog/', 'Blog']];
-$page_description = $page_description ?? 'ANew Wichita is a full-service psychiatric and counseling clinic at 8080 E Central Ave in Wichita, Kansas offering talk therapy, medication management, ADHD assessment, EMDR, play therapy and FDA-cleared TMS therapy for children, teens and adults.';
+$page_description = $page_description ?? 'ANew Wichita is a mental health clinic in East Wichita, Kansas: talk therapy, medication management, ADHD assessment, EMDR, play therapy and TMS.';
 $canonical_url    = $site['url'] . ($canonical_path ?? '/');
 $og_img_url       = $site['url'] . ($og_image ?? $hero_image);
 $og_type          = $og_type ?? 'website';
