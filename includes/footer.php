@@ -171,6 +171,5 @@ $map_embed    = 'https://maps.google.com/maps?q=' . rawurlencode('ANew Wichita, 
     'scheduleUrl' => $site['schedule_url'],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;</script>
 <script src="/assets/js/main.js" defer></script>
-<script src="https://mykohi.com/site-capture.js" data-token="cmxiziclc000hj4buxpr71080" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 </html>
