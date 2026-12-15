@@ -13,6 +13,7 @@ $og_type          = $og_type ?? 'website';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="9WFkQJ9j4a-UbYQnES8UP64Sa_HJwdwO59iPt7sdxSY" />
     <script>document.documentElement.classList.add('js');</script>
     <title><?= e($page_title) ?></title>
     <meta name="description" content="<?= e($page_description) ?>">
