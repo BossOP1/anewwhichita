@@ -14,11 +14,25 @@ $og_type          = $og_type ?? 'website';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google-site-verification" content="9WFkQJ9j4a-UbYQnES8UP64Sa_HJwdwO59iPt7sdxSY" />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R3Q7WPN"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      /* Google Tag Manager: loads only after the visitor chooses "Accept all" in the cookie banner
+         (choice saved as localStorage "anew-consent", see assets/js/main.js). */
+      (function (w, d, id) {
+        var loaded = false;
+        function load() {
+          if (loaded) return; loaded = true;
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          var s = d.createElement('script'); s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+          d.head.appendChild(s);
+        }
+        try { if (w.localStorage.getItem('anew-consent') === 'all') load(); } catch (e) {}
+        d.addEventListener('click', function (e) {
+          var t = e.target.closest && e.target.closest('[data-consent-choice="all"]');
+          if (t) load();
+        });
+      })(window, document, 'GTM-5R3Q7WPN');
     </script>
     <script>document.documentElement.classList.add('js');</script>
     <title><?= e($page_title) ?></title>

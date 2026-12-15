@@ -10,6 +10,10 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteBase /
 
+# ---- Keep internal files private (agency reports, PHP partials, build files) ----
+RewriteRule ^(reports|includes)(/|$) - [F,L]
+RewriteRule ^(readme\.md|netlify\.toml|build\.php|\.gitignore)$ - [F,L]
+
 # ---- Force HTTPS and the bare domain (www → anewwichita.com) ----------
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
