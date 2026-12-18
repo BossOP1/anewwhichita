@@ -57,7 +57,7 @@ include __DIR__ . '/../includes/header.php';
             <?php $i = 0; foreach ($conditions as $slug => $condition): $tone = $tones[$condition['tone']]; ?>
                 <a href="/conditions/<?= e($slug) ?>/" class="condition-card reveal group <?= $tone['bg'] ?>" style="--d: <?= ($i++ % 4) * 60 ?>ms">
                     <div class="relative -mx-2 -mt-2 overflow-hidden rounded-[1.35rem]">
-                        <img src="<?= e($condition['image']) ?>" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.05]" loading="<?= $i <= 4 ? 'eager' : 'lazy' ?>">
+                        <img src="<?= e($condition['image']) ?>" alt="<?= e($condition['name']) ?>" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.05]" loading="<?= $i <= 4 ? 'eager' : 'lazy' ?>">
                         <span class="absolute bottom-3 left-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 backdrop-blur <?= $tone['ink'] ?>"><?= icon($icons[$slug], 'h-5 w-5') ?></span>
                         <?php if (!empty($condition['tms'])): ?>
                             <span class="absolute right-3 top-3 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-leaf-deep">TMS available</span>

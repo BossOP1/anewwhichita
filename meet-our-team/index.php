@@ -97,7 +97,7 @@ include __DIR__ . '/../includes/header.php';
                             <li id="<?= e($slug) ?>" class="scroll-mt-28" data-person-card data-lane="<?= e($lane) ?>" data-conditions="<?= e(implode(' ', $p['conditions'])) ?>" data-telehealth="<?= str_contains(strtolower($p['format']), 'telehealth') ? '1' : '0' ?>">
                                 <button type="button" class="group block w-full text-left" data-person="<?= e($slug) ?>" aria-haspopup="dialog" aria-label="Read about <?= e($p['name']) ?>">
                                     <span class="block overflow-hidden rounded-3xl bg-cream-200">
-                                        <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
+                                        <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="<?= e($p['name']) ?>" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
                                     </span>
                                     <span class="mt-3 block font-serif text-lg leading-tight transition group-hover:text-clay"><?= e($p['name']) ?></span>
                                     <span class="mt-1 block text-sm text-ink-mute"><?= e($p['creds'] ?: $p['role']) ?></span>

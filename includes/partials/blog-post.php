@@ -100,7 +100,7 @@ $more      = array_slice(array_filter($blog_posts, fn ($k) => $k !== $slug, ARRA
             <div class="mt-8 grid gap-6 sm:grid-cols-2">
                 <?php foreach ($more as $mslug => $m): ?>
                     <a href="/blog/<?= e($mslug) ?>/" class="group block rounded-3xl bg-cream-100 p-3">
-                        <img src="<?= e($m['image']) ?>" alt="" class="aspect-[16/9] w-full rounded-2xl object-cover" loading="lazy">
+                        <img src="<?= e($m['image']) ?>" alt="<?= e($m['title']) ?>" class="aspect-[16/9] w-full rounded-2xl object-cover" loading="lazy">
                         <div class="p-4">
                             <p class="eyebrow text-ivy"><?= e($m['category']) ?></p>
                             <h3 class="mt-3 font-serif text-2xl leading-snug group-hover:underline"><?= e($m['title']) ?></h3>

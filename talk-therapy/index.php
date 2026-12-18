@@ -145,7 +145,7 @@ include __DIR__ . '/../includes/header.php';
                             <div class="flex -space-x-2.5">
                                 <?php foreach ($type['people'] as $slug): $p = $team[$slug]; ?>
                                     <button type="button" data-person="<?= e($slug) ?>" aria-haspopup="dialog" aria-label="<?= e($p['name']) ?>" title="<?= e($p['name']) ?>" class="relative rounded-full ring-2 ring-white transition hover:z-10 hover:-translate-y-0.5">
-                                        <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="" class="h-10 w-10 rounded-full object-cover" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
+                                        <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="<?= e($p['name']) ?>" class="h-10 w-10 rounded-full object-cover" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
                                     </button>
                                 <?php endforeach; ?>
                             </div>
@@ -198,7 +198,7 @@ include __DIR__ . '/../includes/header.php';
                 <li class="reveal" style="--d: <?= ($i++ % 6) * 50 ?>ms">
                     <button type="button" class="group block w-full text-left" data-person="<?= e($slug) ?>" aria-haspopup="dialog">
                         <span class="block overflow-hidden rounded-3xl bg-cream-200">
-                            <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
+                            <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="<?= e($p['name']) ?>" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
                         </span>
                         <span class="mt-3 block font-serif text-lg leading-tight"><?= e($p['name']) ?></span>
                         <span class="mt-0.5 block text-[13px] text-ink-mute"><?= e($p['creds'] ?: $p['role']) ?></span>

@@ -184,7 +184,7 @@ include __DIR__ . '/includes/header.php';
             <?php $i = 0; foreach ($conditions as $slug => $condition): ?>
                 <a href="/conditions/<?= e($slug) ?>/" class="reveal group block" style="--d: <?= ($i++ % 4) * 60 ?>ms">
                     <span class="relative block overflow-hidden rounded-3xl bg-cream-200">
-                        <img src="<?= e($condition['image']) ?>" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
+                        <img src="<?= e($condition['image']) ?>" alt="<?= e($condition['name']) ?>" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
                         <?php if (!empty($condition['tms'])): ?>
                             <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-leaf-deep backdrop-blur">TMS available</span>
                         <?php endif; ?>

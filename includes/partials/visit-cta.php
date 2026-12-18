@@ -2,7 +2,7 @@
     <!-- ============ VISIT / FINAL CTA ============ -->
     <section id="visit" class="scroll-mt-24 px-3 pb-3 sm:px-4 sm:pb-4" aria-labelledby="visit-title">
         <div class="relative isolate overflow-hidden rounded-4xl">
-            <img src="/assets/images/people/hillside-walk.jpg" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_55%]" loading="lazy">
+            <img src="/assets/images/people/hillside-walk.jpg" alt="Person walking along a hillside trail" class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_55%]" loading="lazy">
             <div class="absolute inset-0 -z-10 bg-gradient-to-br from-[#16201A]/80 via-[#16201A]/55 to-[#16201A]/30"></div>
             <div class="mx-auto max-w-site px-5 py-14 sm:px-10 lg:py-20">
                 <div class="max-w-2xl text-white">

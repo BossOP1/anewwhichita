@@ -4,7 +4,7 @@
     <div class="grid max-h-[90vh] overflow-y-auto sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div class="relative bg-cream-200">
             <!-- pinned on desktop so a long bio scrolls past the photo instead of stretching it -->
-            <img src="" alt="" class="h-72 w-full object-cover sm:sticky sm:top-0 sm:h-full sm:max-h-[90vh]" data-pd-photo>
+            <img src="" alt="Care team member photo" class="h-72 w-full object-cover sm:sticky sm:top-0 sm:h-full sm:max-h-[90vh]" data-pd-photo>
         </div>
         <div class="flex flex-col p-6 sm:p-9">
             <div class="flex items-start justify-between gap-4">

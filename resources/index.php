@@ -71,7 +71,7 @@ include __DIR__ . '/../includes/header.php';
                 <?php foreach ($latest as $pslug => $p): $pdate = new DateTimeImmutable($p['date']); ?>
                     <a href="/blog/<?= e($pslug) ?>/" class="reveal group flex flex-col rounded-3xl bg-cream-100 p-3">
                         <div class="overflow-hidden rounded-2xl">
-                            <img src="<?= e($p['image']) ?>" alt="" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
+                            <img src="<?= e($p['image']) ?>" alt="<?= e($p['title']) ?>" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
                         </div>
                         <div class="flex flex-1 flex-col p-4">
                             <p class="eyebrow text-ivy"><?= e($p['category']) ?></p>

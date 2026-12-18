@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../includes/config.php';
 
-$page_title       = 'Terms of Use | ANew Wichita';
+$page_title       = 'Terms of Use | ANew Wichita Mental Health';
 $page_description = 'The terms that apply to your use of the ANew Wichita website, anewwichita.com.';
 $canonical_path   = '/terms-of-use/';
 

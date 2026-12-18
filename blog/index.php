@@ -49,7 +49,7 @@ include __DIR__ . '/../includes/header.php';
         <section class="mx-auto max-w-site px-5 pb-12 sm:px-8 lg:pb-16" aria-label="Latest post">
             <a href="/blog/<?= e($featured_slug) ?>/" class="reveal group grid overflow-hidden rounded-4xl bg-cream-100 lg:grid-cols-12">
                 <div class="overflow-hidden lg:col-span-7">
-                    <img src="<?= e($featured['image']) ?>" alt="" class="aspect-[16/10] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                    <img src="<?= e($featured['image']) ?>" alt="<?= e($featured['title']) ?>" class="aspect-[16/10] h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
                 </div>
                 <div class="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-12">
                     <p class="eyebrow text-ivy">Latest · <?= e($featured['category']) ?></p>
@@ -70,7 +70,7 @@ include __DIR__ . '/../includes/header.php';
                 <?php $i = 0; foreach ($rest as $pslug => $p): $pdate = new DateTimeImmutable($p['date']); ?>
                     <a href="/blog/<?= e($pslug) ?>/" class="reveal group flex flex-col rounded-3xl bg-cream-100 p-3" style="--d: <?= ($i++ % 3) * 60 ?>ms">
                         <div class="overflow-hidden rounded-2xl">
-                            <img src="<?= e($p['image']) ?>" alt="" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
+                            <img src="<?= e($p['image']) ?>" alt="<?= e($p['title']) ?>" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy">
                         </div>
                         <div class="flex flex-1 flex-col p-4">
                             <p class="eyebrow text-ivy"><?= e($p['category']) ?></p>

@@ -48,7 +48,7 @@ $replace = ['%fax%' => e($site['fax']), '%email%' => '<a class="font-semibold te
                 </div>
             </div>
             <figure class="reveal relative lg:col-span-6" style="--d: 120ms">
-                <img src="<?= e($c['image']) ?>" alt="" class="aspect-[4/3] w-full rounded-4xl object-cover lg:aspect-[5/4]" fetchpriority="high">
+                <img src="<?= e($c['image']) ?>" alt="<?= e($c['name']) ?>" class="aspect-[4/3] w-full rounded-4xl object-cover lg:aspect-[5/4]" fetchpriority="high">
                 <?php if (!empty($c['tms'])): ?>
                     <a href="<?= e($services['tms']['url']) ?>" class="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-3xl border border-cream-200 bg-cream-50/95 p-5 shadow-xl shadow-ink/5 backdrop-blur transition hover:bg-white sm:left-auto sm:right-[-1rem] sm:max-w-sm">
                         <span class="rounded-full bg-leaf-lime px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-prairie-deep">New</span>
@@ -179,7 +179,7 @@ $replace = ['%fax%' => e($site['fax']), '%email%' => '<a class="font-semibold te
                     <li class="reveal w-[calc((100%-1rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-4rem)/5)]" style="--d: <?= ($i++ % 5) * 50 ?>ms">
                         <button type="button" class="group block w-full text-left" data-person="<?= e($pslug) ?>" aria-haspopup="dialog">
                             <span class="block overflow-hidden rounded-3xl bg-cream-200">
-                                <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
+                                <img src="/assets/images/team/<?= e($p['photo']) ?>" alt="<?= e($p['name']) ?>" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" style="object-position: <?= e($p['pos']) ?>" loading="lazy">
                             </span>
                             <span class="mt-3 block font-serif text-lg leading-tight"><?= e($p['name']) ?><span class="text-ink-mute">, <?= e($p['creds']) ?></span></span>
                             <span class="mt-1 block text-[13px] text-ink-soft"><?= e($p['lane'] === 'medication' ? 'Medication management' : 'Therapy') ?> · <?= e($p['format']) ?></span>
@@ -229,7 +229,7 @@ $replace = ['%fax%' => e($site['fax']), '%email%' => '<a class="font-semibold te
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <?php foreach ($page['related'] as $i => $rslug): $r = $conditions[$rslug]; $rt = $tones[$r['tone']]; ?>
                 <a href="/conditions/<?= e($rslug) ?>/" class="reveal group overflow-hidden rounded-4xl <?= $rt['bg'] ?>" style="--d: <?= $i * 60 ?>ms">
-                    <img src="<?= e($r['image']) ?>" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.05]" loading="lazy">
+                    <img src="<?= e($r['image']) ?>" alt="<?= e($r['name']) ?>" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.05]" loading="lazy">
                     <span class="block p-6">
                         <span class="block font-serif text-2xl"><?= e($r['name']) ?></span>
                         <span class="mt-2 block text-[14.5px] leading-relaxed text-ink-soft"><?= e($r['blurb']) ?></span>
