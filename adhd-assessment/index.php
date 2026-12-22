@@ -80,6 +80,8 @@ $svc = [
         ['What is the T.O.V.A. test?', 'The T.O.V.A. is a computerized, objective test of attention that helps clinicians assess, evaluate and treat ADHD. It’s one part of the assessment, alongside an intake with one of our trained providers.'],
         ['How should I prepare?', 'Avoid caffeine (coffee, caffeinated tea, energy drinks, chocolate) on the day of your assessment, and if possible, wait to take your morning dose of mental health medications until after the T.O.V.A. test.'],
         ['What happens after the test?', 'You’ll schedule a follow-up to discuss your results, our recommendations, and resources. If treatment would help, our medication management and therapy teams are right here.'],
+        ['Can one test diagnose ADHD?', 'No. No single test can diagnose ADHD. A provider looks at your symptoms, when they began, how they affect home, school or work, and whether something else, such as anxiety, depression or poor sleep, could explain them. The T.O.V.A. adds one more piece of information.'],
+        ['What should I bring to an ADHD assessment?', 'Bring a list of your medicines, any past test results, and examples of how attention problems affect daily life. For a child, school reports and notes from teachers are helpful. Our office will tell you if anything else is needed.'],
         $common_faqs['insurance'],
     ],
     'related' => ['medication', 'therapy', 'play-therapy', 'tms'],
